@@ -1,0 +1,299 @@
+locale: pt-BR
+note: Translation of data/narrative/name_origins.yaml (same ids). Merged over the English file when the language is selected.
+categories:
+  homage: Homenagens e personagens históricos
+  geography: Geografia e características naturais
+  climate: Clima e fenômenos naturais
+  fauna_flora: Fauna e flora
+  historical_event: Eventos históricos
+  religion: Religião e espiritualidade
+  economy: Economia e recursos
+  culture: Cultura, costumes e sociedade
+  architecture: Arquitetura e construções
+  conflict: Conflitos e relações externas
+  supernatural: Magia e fenômenos sobrenaturais
+  orientation: Orientação, localização e navegação
+  sensory: Características visuais e sensoriais
+  linguistic: Origem linguística e transformações do nome
+  chance: Acaso, mistério e circunstâncias peculiares
+items:
+  homage.founder: Nomeado em homenagem ao fundador do assentamento.
+  homage.ruler: Nomeado em homenagem a um antigo governante.
+  homage.national_hero: Nomeado em homenagem a um herói nacional.
+  homage.military_leader: Nomeado em homenagem a um líder militar.
+  homage.religious_figure: Nomeado em homenagem a uma figura religiosa.
+  homage.martyr: Nomeado em homenagem a um mártir.
+  homage.explorer: Nomeado em homenagem a um explorador.
+  homage.conqueror: Nomeado em homenagem a um conquistador.
+  homage.former_landowner: Nomeado em homenagem a um antigo proprietário das terras.
+  homage.noble_family: Nomeado em homenagem a uma família nobre.
+  homage.dynasty: Nomeado em homenagem a uma dinastia.
+  homage.sage: Nomeado em homenagem a um sábio ou acadêmico.
+  homage.famous_artisan: Nomeado em homenagem a um artesão famoso.
+  homage.historic_rebel: Nomeado em homenagem a um rebelde histórico.
+  homage.legendary_figure: Nomeado em homenagem a um personagem lendário.
+  homage.former_enemy_figure: Nomeado em homenagem a um antigo inimigo.
+  homage.revered_ancestor: Nomeado em homenagem a um ancestral venerado.
+  homage.foreign_leader: Nomeado em homenagem a um líder estrangeiro.
+  homage.miraculous_child: Nomeado em homenagem a uma criança considerada milagrosa.
+  homage.missing_person: Nomeado em homenagem a uma pessoa desaparecida.
+  geo.mountain: Nomeado em referência a uma montanha próxima.
+  geo.river: Nomeado em referência a um rio importante.
+  geo.lake: Nomeado em referência a um lago.
+  geo.forest: Nomeado em referência a uma floresta.
+  geo.valley: Nomeado em referência a um vale.
+  geo.plain: Nomeado em referência a uma planície.
+  geo.gorge: Nomeado em referência a um desfiladeiro.
+  geo.waterfall: Nomeado em referência a uma cachoeira.
+  geo.cave: Nomeado em referência a uma caverna.
+  geo.rock_formation: Nomeado em referência a uma formação rochosa peculiar.
+  geo.island: Nomeado em referência a uma ilha próxima.
+  geo.peninsula: Nomeado em referência a uma península.
+  geo.swamp: Nomeado em referência a um pântano.
+  geo.spring: Nomeado em referência a uma nascente.
+  geo.hot_springs: Nomeado em referência a uma região de águas termais.
+  geo.tree_forest: Nomeado em referência a uma floresta de árvores específicas.
+  geo.coast: Nomeado em referência a uma costa ou praia característica.
+  geo.volcanic: Nomeado em referência a uma formação vulcânica.
+  geo.canyons: Nomeado em referência a uma região de cânions.
+  geo.altitude: Nomeado em referência à altitude do assentamento.
+  clim.recurring: Nomeado por causa de um fenômeno climático recorrente.
+  clim.historic_storm: Nomeado por causa de uma tempestade histórica.
+  clim.snowfall: Nomeado por causa de nevascas frequentes.
+  clim.winds: Nomeado por causa de ventos característicos.
+  clim.fog: Nomeado por causa de neblina persistente.
+  clim.rains: Nomeado por causa de chuvas abundantes.
+  clim.droughts: Nomeado por causa de secas históricas.
+  clim.long_season: Nomeado por causa de uma estação especialmente longa.
+  clim.auroras: Nomeado por causa de auroras frequentes.
+  clim.lightning: Nomeado por causa de relâmpagos recorrentes.
+  clim.tides: Nomeado por causa de um fenômeno de marés.
+  clim.flood: Nomeado por causa de uma inundação histórica.
+  clim.avalanche: Nomeado por causa de uma avalanche.
+  clim.eruption: Nomeado por causa de uma erupção vulcânica.
+  clim.earthquake: Nomeado por causa de um terremoto.
+  clim.ice_cover: Nomeado por causa de uma região constantemente coberta por gelo.
+  clim.light_phenomenon: Nomeado por causa de um fenômeno de luz natural.
+  clim.anomaly: Nomeado por causa de uma anomalia climática.
+  clim.sky: Nomeado por causa de um céu particularmente claro ou escuro.
+  clim.sudden_change: Nomeado por causa de uma mudança climática repentina.
+  fauna.abundant: Nomeado em referência a uma espécie animal abundante.
+  fauna.rare: Nomeado em referência a um animal raro.
+  fauna.sacred: Nomeado em referência a um animal considerado sagrado.
+  fauna.dangerous: Nomeado em referência a uma criatura perigosa.
+  fauna.extinct: Nomeado em referência a uma espécie extinta.
+  fauna.legendary: Nomeado em referência a um animal lendário.
+  flora.tree: Nomeado em referência a uma árvore característica.
+  flora.flower: Nomeado em referência a uma flor local.
+  flora.medicinal: Nomeado em referência a uma planta medicinal.
+  flora.poisonous: Nomeado em referência a uma planta venenosa.
+  flora.fruit: Nomeado em referência a uma fruta nativa.
+  fauna.migratory: Nomeado em referência a uma espécie migratória.
+  fauna.cave: Nomeado em referência a uma criatura que habita cavernas.
+  fauna.aquatic: Nomeado em referência a uma criatura aquática.
+  fauna.plague: Nomeado em referência a uma praga que assolou a região.
+  fauna.domesticated: Nomeado em referência a uma espécie domesticada localmente.
+  fauna.founding_creature: Nomeado em referência a uma criatura associada à fundação do lugar.
+  flora.peculiar_forest: Nomeado em referência a uma floresta de vegetação peculiar.
+  fauna.omen: Nomeado em referência a uma espécie considerada presságio.
+  fauna.protector: Nomeado em referência a uma criatura que protege a região.
+  hist.battle: Nomeado em referência a uma batalha importante.
+  hist.war: Nomeado em referência a uma guerra histórica.
+  hist.victory: Nomeado em referência a uma vitória militar.
+  hist.defeat: Nomeado em referência a uma derrota humilhante.
+  hist.treaty: Nomeado em referência a um tratado de paz.
+  hist.revolution: Nomeado em referência a uma revolução.
+  hist.rebellion: Nomeado em referência a uma rebelião.
+  hist.independence: Nomeado em referência a uma independência.
+  hist.migration: Nomeado em referência a uma grande migração.
+  hist.discovery: Nomeado em referência a uma descoberta importante.
+  hist.tragedy: Nomeado em referência a uma tragédia coletiva.
+  hist.epidemic: Nomeado em referência a uma epidemia.
+  hist.famine: Nomeado em referência a uma grande fome.
+  hist.fire: Nomeado em referência a um incêndio histórico.
+  hist.reconstruction: Nomeado em referência à reconstrução de um assentamento.
+  hist.foreign_arrival: Nomeado em referência à chegada de um povo estrangeiro.
+  hist.expulsion: Nomeado em referência à expulsão de uma população.
+  hist.failed_expedition: Nomeado em referência a uma expedição fracassada.
+  hist.popular_revolt: Nomeado em referência a uma revolta popular.
+  hist.miraculous_event: Nomeado em referência a um acontecimento considerado milagroso.
+  rel.deity: Nomeado em homenagem a uma divindade.
+  rel.saint: Nomeado em homenagem a um santo ou equivalente religioso.
+  rel.ancient_temple: Nomeado em referência a um templo antigo.
+  rel.pilgrimage_site: Nomeado em referência a um local de peregrinação.
+  rel.prophecy: Nomeado em referência a uma profecia.
+  rel.revelation: Nomeado em referência a uma revelação divina.
+  rel.miracle: Nomeado em referência a um milagre.
+  rel.apparition: Nomeado em referência a uma aparição sobrenatural.
+  rel.ritual: Nomeado em referência a um ritual religioso.
+  rel.relic: Nomeado em referência a uma relíquia sagrada.
+  rel.sacrifice_site: Nomeado em referência a um local de sacrifício.
+  rel.sacred_cemetery: Nomeado em referência a um antigo cemitério sagrado.
+  rel.order: Nomeado em referência a uma ordem religiosa.
+  rel.symbol: Nomeado em referência a um símbolo religioso.
+  rel.historic_pilgrimage: Nomeado em referência a uma peregrinação histórica.
+  rel.blessed_place: Nomeado em referência a um local considerado abençoado.
+  rel.protector_entity: Nomeado em referência a uma entidade protetora.
+  rel.curse: Nomeado em referência a uma maldição religiosa.
+  rel.conversion_site: Nomeado em referência a um lugar onde ocorreu uma conversão.
+  rel.sacred_date: Nomeado em referência a uma data sagrada.
+  eco.mine: Nomeado em referência a uma mina importante.
+  eco.ore: Nomeado em referência a um minério abundante.
+  eco.gem: Nomeado em referência a uma pedra preciosa.
+  eco.agriculture: Nomeado em referência a uma atividade agrícola.
+  eco.crop: Nomeado em referência a uma cultura agrícola específica.
+  eco.livestock: Nomeado em referência a uma criação animal característica.
+  eco.fishing: Nomeado em referência a uma atividade pesqueira.
+  eco.trade_route: Nomeado em referência a uma rota comercial.
+  eco.market: Nomeado em referência a um mercado famoso.
+  eco.commercial_port: Nomeado em referência a um porto comercial.
+  eco.guild: Nomeado em referência a uma antiga guilda.
+  eco.craft: Nomeado em referência a uma produção artesanal.
+  eco.export: Nomeado em referência a um produto de exportação.
+  eco.resource_discovery: Nomeado em referência a uma descoberta de recursos naturais.
+  eco.old_coin: Nomeado em referência a uma antiga moeda.
+  eco.vanished_activity: Nomeado em referência a uma atividade econômica desaparecida.
+  eco.treasure: Nomeado em referência a um tesouro encontrado na região.
+  eco.disputed_water: Nomeado em referência a uma fonte de água disputada.
+  eco.trade_road: Nomeado em referência a uma estrada comercial.
+  eco.royal_concession: Nomeado em referência a uma concessão real de exploração.
+  cult.tradition: Nomeado em referência a uma tradição local.
+  cult.festival: Nomeado em referência a uma festividade tradicional.
+  cult.dance: Nomeado em referência a uma dança regional.
+  cult.music: Nomeado em referência a uma música ou instrumento típico.
+  cult.dress: Nomeado em referência a uma vestimenta característica.
+  cult.marriage_custom: Nomeado em referência a um costume matrimonial.
+  cult.ancient_language: Nomeado em referência a uma antiga língua.
+  cult.foreign_word: Nomeado em referência a uma palavra de origem estrangeira.
+  cult.traditional_trade: Nomeado em referência a uma profissão tradicional.
+  cult.influential_family: Nomeado em referência a uma família particularmente influente.
+  cult.founding_clan: Nomeado em referência a um clã fundador.
+  cult.original_community: Nomeado em referência a uma comunidade que habitava o local.
+  cult.hospitality: Nomeado em referência a um costume de hospitalidade.
+  cult.population_trait: Nomeado em referência a uma característica física da população.
+  cult.old_social_division: Nomeado em referência a uma antiga divisão social.
+  cult.founding_ceremony: Nomeado em referência a uma cerimônia de fundação.
+  cult.neighbors_nickname: Nomeado em referência a um apelido dado pelos vizinhos.
+  cult.rivalry: Nomeado em referência a uma rivalidade cultural.
+  cult.popular_legend: Nomeado em referência a uma lenda popular.
+  cult.regional_expression: Nomeado em referência a uma expressão regional.
+  arch.fortress: Nomeado em referência a uma fortaleza.
+  arch.wall: Nomeado em referência a uma muralha.
+  arch.bridge: Nomeado em referência a uma ponte.
+  arch.tower: Nomeado em referência a uma torre.
+  arch.castle: Nomeado em referência a um castelo.
+  arch.lighthouse: Nomeado em referência a um farol.
+  arch.monument: Nomeado em referência a um monumento.
+  arch.aqueduct: Nomeado em referência a um aqueduto.
+  arch.monumental_temple: Nomeado em referência a um templo monumental.
+  arch.ancient_ruin: Nomeado em referência a uma ruína antiga.
+  arch.underground: Nomeado em referência a uma construção subterrânea.
+  arch.palace: Nomeado em referência a um palácio.
+  arch.old_gate: Nomeado em referência a um antigo portão.
+  arch.paved_road: Nomeado em referência a uma estrada pavimentada.
+  arch.impossible_building: Nomeado em referência a um edifício considerado impossível de construir.
+  arch.destroyed_building: Nomeado em referência a uma construção destruída.
+  arch.unfinished_work: Nomeado em referência a uma obra inacabada.
+  arch.funerary_monument: Nomeado em referência a um monumento funerário.
+  arch.irrigation: Nomeado em referência a um sistema de irrigação.
+  arch.unknown_origin: Nomeado em referência a uma construção de origem desconhecida.
+  conf.old_enemy: Nomeado em referência a um antigo inimigo.
+  conf.foreign_power: Nomeado em referência a uma potência estrangeira.
+  conf.disputed_border: Nomeado em referência a uma fronteira disputada.
+  conf.occupation: Nomeado em referência a uma ocupação estrangeira.
+  conf.diplomatic_victory: Nomeado em referência a uma vitória diplomática.
+  conf.alliance: Nomeado em referência a uma aliança histórica.
+  conf.expelled_people: Nomeado em referência a um povo expulso.
+  conf.old_colony: Nomeado em referência a uma antiga colônia.
+  conf.independence_war: Nomeado em referência a uma guerra de independência.
+  conf.betrayal: Nomeado em referência a uma traição histórica.
+  conf.surrender: Nomeado em referência a uma rendição.
+  conf.siege: Nomeado em referência a um cerco prolongado.
+  conf.outpost: Nomeado em referência a um posto avançado militar.
+  conf.neutral_zone: Nomeado em referência a uma zona neutra.
+  conf.succession: Nomeado em referência a uma disputa sucessória.
+  conf.conquered_territory: Nomeado em referência a um antigo território conquistado.
+  conf.natural_border: Nomeado em referência a uma fronteira natural.
+  conf.agreement: Nomeado em referência a um acordo entre povos.
+  conf.failed_invasion: Nomeado em referência a uma invasão frustrada.
+  conf.unresolved: Nomeado em referência a um conflito ainda não resolvido.
+  magic.energy: Nomeado em referência a uma concentração de energia mágica.
+  magic.portal: Nomeado em referência a um portal dimensional.
+  magic.time_anomaly: Nomeado em referência a uma anomalia temporal.
+  magic.creature: Nomeado em referência a uma criatura sobrenatural.
+  magic.artifact: Nomeado em referência a um artefato mágico.
+  magic.school: Nomeado em referência a uma escola de magia.
+  magic.arcane_catastrophe: Nomeado em referência a uma catástrofe arcana.
+  magic.dead_zone: Nomeado em referência a uma região onde a magia não funciona.
+  magic.unstable_zone: Nomeado em referência a uma região onde a magia é instável.
+  magic.pact: Nomeado em referência a um antigo pacto sobrenatural.
+  magic.dead_apparition: Nomeado em referência a uma aparição de mortos.
+  magic.imprisoned_entity: Nomeado em referência a uma entidade aprisionada.
+  magic.enchanted_forest: Nomeado em referência a uma floresta encantada.
+  magic.fountain_of_youth: Nomeado em referência a uma fonte de juventude.
+  magic.astral_phenomenon: Nomeado em referência a um fenômeno astral.
+  magic.fallen_star: Nomeado em referência a uma estrela caída.
+  magic.meteor_shower: Nomeado em referência a uma chuva de meteoros.
+  magic.ancient_curse: Nomeado em referência a uma maldição antiga.
+  magic.creature_birthplace: Nomeado em referência a um local de nascimento de criaturas mágicas.
+  magic.plane_passage: Nomeado em referência a uma passagem para outro plano.
+  ori.relative_position: Nomeado em referência à posição em relação a outro território.
+  ori.route_direction: Nomeado em referência à direção de uma rota.
+  ori.capital_distance: Nomeado em referência à distância de uma capital.
+  ori.crossroads: Nomeado em referência a um ponto de encontro de estradas.
+  ori.pilgrimage_route: Nomeado em referência a uma antiga rota de peregrinação.
+  ori.navigation_marker: Nomeado em referência a um marco de navegação.
+  ori.coordinate: Nomeado em referência a uma coordenada geográfica.
+  ori.biome_border: Nomeado em referência a uma fronteira entre biomas.
+  ori.mountain_pass: Nomeado em referência a uma passagem entre montanhas.
+  ori.river_crossing: Nomeado em referência a um ponto de travessia de rio.
+  ori.viewpoint: Nomeado em referência a um ponto de observação.
+  ori.world_center: Nomeado em referência a uma região considerada o centro do mundo conhecido.
+  ori.old_boundary: Nomeado em referência a um antigo limite territorial.
+  ori.migration_route: Nomeado em referência a uma rota migratória.
+  ori.between_features: Nomeado em referência a uma região situada entre dois grandes acidentes geográficos.
+  sens.landscape_color: Nomeado em referência à cor predominante da paisagem.
+  sens.soil_color: Nomeado em referência à cor do solo.
+  sens.water_color: Nomeado em referência à cor de um rio ou lago.
+  sens.mineral_shine: Nomeado em referência ao brilho de uma formação mineral.
+  sens.odor: Nomeado em referência a um odor característico.
+  sens.sound: Nomeado em referência a um som natural recorrente.
+  sens.echo: Nomeado em referência a um eco peculiar.
+  sens.vegetation_look: Nomeado em referência à aparência da vegetação.
+  sens.buildings_look: Nomeado em referência à aparência das construções.
+  sens.far_view: Nomeado em referência a uma paisagem visível à distância.
+  sens.horizon: Nomeado em referência à forma do horizonte.
+  sens.luminosity: Nomeado em referência à luminosidade incomum da região.
+  sens.sky_season: Nomeado em referência à cor do céu em determinada estação.
+  sens.water_trait: Nomeado em referência a uma característica da água local.
+  sens.optical_phenomenon: Nomeado em referência a um fenômeno óptico natural.
+  ling.extinct_language: Nomeado usando uma palavra de uma língua extinta.
+  ling.foreign_word: Nomeado usando uma palavra de um povo estrangeiro.
+  ling.translation: Nomeado por tradução de um nome antigo.
+  ling.phonetic_corruption: Nomeado por corrupção fonética de uma palavra original.
+  ling.abbreviation: Nomeado por uma abreviação de um nome maior.
+  ling.two_names_combined: Nomeado por uma combinação de dois nomes antigos.
+  ling.explorers_misreading: Nomeado por uma interpretação equivocada de exploradores.
+  ling.popular_expression: Nomeado por uma expressão popular que se tornou oficial.
+  ling.mistranslation: Nomeado por uma tradução incorreta de um documento antigo.
+  ling.lost_meaning: Nomeado por uma palavra que perdeu seu significado original.
+  ling.language_change: Nomeado por uma mudança de idioma após uma conquista.
+  ling.foreign_adaptation: Nomeado por uma adaptação de um nome estrangeiro.
+  ling.merchant_word: Nomeado por uma palavra inventada por comerciantes.
+  ling.military_designation: Nomeado por uma designação militar que se tornou permanente.
+  ling.old_administrative: Nomeado por uma antiga denominação administrativa.
+  chance.cartographic_error: Nomeado por causa de um erro cartográfico.
+  chance.explorers_confusion: Nomeado por causa de uma confusão entre exploradores.
+  chance.joke: Nomeado por causa de uma brincadeira que se tornou popular.
+  chance.bet: Nomeado por causa de uma aposta histórica.
+  chance.founding_promise: Nomeado por causa de uma promessa feita durante sua fundação.
+  chance.fulfilled_prediction: Nomeado por causa de uma previsão que se realizou.
+  chance.found_object: Nomeado por causa de um objeto encontrado no local.
+  chance.mysterious_message: Nomeado por causa de uma mensagem misteriosa.
+  chance.accidental_discovery: Nomeado por causa de uma descoberta acidental.
+  chance.coincidence: Nomeado por causa de uma coincidência histórica.
+  chance.provisional_name: Nomeado por causa de um nome provisório que nunca foi substituído.
+  chance.arbitrary_decision: Nomeado por causa de uma decisão administrativa arbitrária.
+  chance.name_dispute: Nomeado por causa de uma disputa sobre o nome original.
+  chance.forgotten_origin: Nomeado por causa de uma história cuja origem foi esquecida.
+  chance.unexplained_event: Nomeado por causa de um acontecimento que ninguém consegue explicar.

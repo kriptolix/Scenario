@@ -1,0 +1,384 @@
+# Biome layer (v2). 22 land biomes merged from the original 14-biome list and the stratified list.
+# Climate is still embedded in each biome; `climate_archetype` is recorded so a future climate
+# layer can take over. Dropped as separate biomes: derived variants (montane/coastal forest),
+# polar/permafrost duplicates, and features reserved for the "places" layer (oasis, canyon, karst,
+# giant rivers, floodplain, deep underground) and for marine terrain.
+biomes:
+
+  tropical_rainforest:
+    name: { en: Tropical rainforest, pt: Floresta tropical úmida }
+    color: "#1E7B4F"
+    initial_weight: 11
+    description: "Dense vegetation, constant rain, extremely high biodiversity"
+    climate_archetype: tropical_humid
+    sensory_flavor:
+      - "heavy, stifling air that smells of wet earth and decaying vegetation"
+      - "a continuous chorus of insects and unseen birds in the canopy"
+      - "sunlight broken into thin shafts between the leaves"
+    typical_primary_economy: [agricultural]
+    properties:
+      travel_difficulty: high
+    fauna: [small_rodents, primates, large_herbivores, large_predators, reptiles, amphibians, insects, birds]
+    generation_affinities:
+      settlements: { small: medium, isolated: medium }
+      places: { caves: medium, ancient_ruins: medium, sacred_groves: high }
+
+  tropical_seasonal_forest:
+    name: { en: Seasonal tropical forest, pt: Floresta tropical sazonal }
+    color: "#4E9A4A"
+    initial_weight: 7
+    description: "Forest with a pronounced dry season"
+    climate_archetype: tropical_seasonal
+    sensory_flavor:
+      - "dry leaves carpeting the ground in the dry season, thick mud in the rainy one"
+      - "fauna falling silent and retreating when the drought drags on"
+    typical_primary_economy: [agricultural]
+    properties:
+      travel_difficulty: high
+    fauna: [small_rodents, primates, large_herbivores, large_predators, reptiles, birds, bats, insects]
+    generation_affinities:
+      settlements: { small: medium, medium: medium }
+      places: { caves: medium, ancient_ruins: medium, hunting_grounds: medium }
+
+  temperate_forest:
+    name: { en: Temperate forest, pt: Floresta temperada }
+    color: "#6FB05A"
+    initial_weight: 12
+    description: "Four well-defined seasons, deciduous trees"
+    climate_archetype: temperate_humid
+    sensory_flavor:
+      - "the smell of leaves changing with the season: green, then earth, then snow"
+      - "branches creaking in the wind, golden light filtered through the autumn canopy"
+    typical_primary_economy: [agricultural]
+    properties:
+      travel_difficulty: medium
+    fauna: [small_rodents, deer, wild_boars, medium_predators, large_predators, foxes, birds, reptiles, amphibians]
+    generation_affinities:
+      settlements: { small: high, medium: medium }
+      places: { caves: medium, ancient_ruins: medium, hunting_camps: high }
+
+  boreal_forest:
+    name: { en: Boreal forest (taiga), pt: Floresta boreal (taiga) }
+    color: "#2F5D50"
+    initial_weight: 9
+    description: "Vast, cold coniferous forests"
+    climate_archetype: cold_boreal
+    sensory_flavor:
+      - "strong smell of resin and pine, silence muffled by snow"
+      - "deceptive distances: the trees repeat identically for kilometers"
+    typical_primary_economy: []
+    properties:
+      travel_difficulty: high
+    fauna: [small_rodents, hares, deer, moose, bears, wolves, foxes, birds_of_prey]
+    generation_affinities:
+      settlements: { small: high, isolated: high }
+      places: { caves: medium, hunting_camps: high, abandoned_settlements: medium }
+
+  mangrove:
+    name: { en: Mangrove / coastal jungle, pt: Manguezal / Selva costeira }
+    color: "#2BA58A"
+    initial_weight: 1
+    description: "Flooded saltwater coastal forests"
+    climate_archetype: tropical_humid
+    sensory_flavor:
+      - "twisted roots emerging from dark mud at low tide"
+      - "strong smell of decaying organic matter and salt"
+    typical_primary_economy: [fishing]
+    properties:
+      travel_difficulty: very_high
+    fauna: [fish, crustaceans, mollusks, aquatic_reptiles, amphibians, wading_birds, waterbirds, small_mammals, insects]
+    generation_affinities:
+      settlements: { small: high, coastal: high }
+      places: { fishing_camps: high, hidden_waterways: high, ruins: medium }
+
+  swamp:
+    name: { en: Swamp / marsh, pt: Pântano / Brejo }
+    color: "#6A7A4A"
+    initial_weight: 3
+    description: "Waterlogged soil, slow waters, abundant organic matter"
+    climate_archetype: temperate_humid
+    sensory_flavor:
+      - "low mist that never seems to fully clear"
+      - "sound of insects and still water, ground that sucks at boots"
+    typical_primary_economy: []
+    properties:
+      travel_difficulty: very_high
+    fauna: [small_rodents, amphibians, reptiles, aquatic_reptiles, fish, waterbirds, wading_birds, insects, medium_predators]
+    generation_affinities:
+      settlements: { small: high, isolated: high, stilt_settlements: high }
+      places: { hidden_waterways: high, ancient_ruins: medium, abandoned_settlements: medium }
+
+  peatland:
+    name: { en: Peatland, pt: Turfeira }
+    color: "#7A6A4F"
+    initial_weight: 1
+    description: "Cold bogs with a dense accumulation of plant matter"
+    climate_archetype: cold_boreal
+    sensory_flavor:
+      - "spongy ground that sinks slightly with each step"
+      - "brownish stagnant water and the smell of peat"
+    typical_primary_economy: []
+    properties:
+      travel_difficulty: high
+    fauna: [small_rodents, amphibians, insects, foxes, waterbirds, wading_birds, migratory_birds]
+    generation_affinities:
+      settlements: { small: medium, isolated: high }
+      places: { ancient_burial_sites: high, abandoned_settlements: medium, hunting_camps: medium }
+
+  grassland:
+    name: { en: Temperate grassland, pt: Pradaria temperada }
+    color: "#A6C75A"
+    initial_weight: 11
+    description: "Open fields, few trees"
+    climate_archetype: temperate_dry
+    sensory_flavor:
+      - "constant wind making the grass ripple to the horizon"
+      - "empty horizon with no reference points beyond the sky itself"
+    typical_primary_economy: [agricultural]
+    properties:
+      travel_difficulty: low
+    fauna: [small_rodents, hares, large_herbivores, wild_canids, medium_predators, birds_of_prey, ground_nesting_birds, insects]
+    generation_affinities:
+      settlements: { small: medium, large: high }
+      places: { grazing_grounds: high, ancient_burial_sites: medium, ruins: medium }
+
+  savanna:
+    name: { en: Tropical savanna, pt: Savana tropical }
+    color: "#D7B04A"
+    initial_weight: 7
+    description: "Grasslands with scattered trees and a pronounced dry season"
+    climate_archetype: tropical_seasonal
+    sensory_flavor:
+      - "tall golden grass in the dry season, intense green after the first rains"
+      - "herds visible in the distance, dust lifted by the hot wind"
+    typical_primary_economy: []
+    properties:
+      travel_difficulty: low
+    fauna: [small_rodents, large_herbivores, grazing_herbivores, large_predators, scavengers, reptiles, birds_of_prey, insects]
+    generation_affinities:
+      settlements: { small: medium, medium: high }
+      places: { watering_holes: high, hunting_grounds: high, ancient_ruins: medium }
+
+  steppe:
+    name: { en: Steppe, pt: Estepe }
+    color: "#C9A66B"
+    initial_weight: 7
+    description: "Dry grasslands with a continental climate"
+    climate_archetype: temperate_dry
+    sensory_flavor:
+      - "cutting wind with no natural barrier"
+      - "brutal temperature swing between day and night"
+    typical_primary_economy: []
+    properties:
+      travel_difficulty: low
+    fauna: [small_rodents, hares, wild_herbivores, grazing_herbivores, wild_canids, birds_of_prey, ground_nesting_birds, insects]
+    generation_affinities:
+      settlements: { small: high, nomadic: high }
+      places: { seasonal_camps: high, ancient_burial_sites: medium, ruins: low }
+
+  cerrado:
+    name: { en: Cerrado / fire-adapted woodland, pt: Cerrado }
+    color: "#B88A3E"
+    initial_weight: 3
+    description: "Vegetation adapted to fire and poor soil"
+    climate_archetype: tropical_seasonal
+    sensory_flavor:
+      - "twisted trees with thick bark, scars of old fires"
+      - "smell of distant smoke in the dry season"
+    typical_primary_economy: []
+    properties:
+      travel_difficulty: medium
+    fauna: [small_rodents, anteaters, armadillos, wild_canids, large_herbivores, reptiles, birds_of_prey, insects]
+    generation_affinities:
+      settlements: { small: medium, medium: medium }
+      places: { hunting_grounds: high, watering_holes: medium, ancient_ruins: low }
+
+  mediterranean_scrub:
+    name: { en: Mediterranean scrub / chaparral, pt: Chaparral / Vegetação mediterrânea }
+    color: "#8E9B4B"
+    initial_weight: 3
+    description: "Dense shrubs, dry summers, mild and rainy winters"
+    climate_archetype: mediterranean
+    sensory_flavor:
+      - "strong smell of aromatic herbs warmed by the sun"
+      - "dry, crackling vegetation, constant fire risk in summer"
+    typical_primary_economy: [agricultural, trade]
+    properties:
+      travel_difficulty: medium
+    fauna: [small_rodents, hares, wild_goats, wild_boars, foxes, reptiles, birds_of_prey, insects]
+    generation_affinities:
+      settlements: { small: high, medium: high }
+      places: { ancient_ruins: high, grazing_grounds: medium, caves: medium }
+
+  sandy_desert:
+    name: { en: Sandy desert, pt: Deserto arenoso }
+    color: "#E6CC7E"
+    initial_weight: 5
+    description: "Extensive dunes, little surface water"
+    climate_archetype: arid_hot
+    sensory_flavor:
+      - "fine sand that seeps into everything, moved by the slightest wind"
+      - "mirage shimmering on the horizon under the midday heat"
+    typical_primary_economy: []
+    properties:
+      travel_difficulty: very_high
+    fauna: [small_rodents, desert_foxes, reptiles, arachnids, insects, scavengers, birds_of_prey]
+    generation_affinities:
+      settlements: { small: high, isolated: high, oasis_dependent: high }
+      places: { oases: high, ancient_ruins: medium, hidden_caves: medium }
+
+  rocky_desert:
+    name: { en: Rocky desert, pt: Deserto rochoso }
+    color: "#A58B76"
+    initial_weight: 4
+    description: "Stone and arid plateaus"
+    climate_archetype: arid_hot
+    sensory_flavor:
+      - "rock cracked by abrupt temperature swings"
+      - "strange echo of the wind among stone formations"
+    typical_primary_economy: [mining]
+    properties:
+      travel_difficulty: high
+    fauna: [small_rodents, wild_goats, reptiles, arachnids, insects, desert_foxes, birds_of_prey]
+    generation_affinities:
+      settlements: { small: high, isolated: high }
+      places: { caves: high, mineral_deposits: high, ancient_ruins: medium }
+
+  salt_desert:
+    name: { en: Salt desert, pt: Deserto de sal }
+    color: "#E8E4DC"
+    initial_weight: 1
+    description: "Arid salt flats"
+    climate_archetype: arid_hot
+    sensory_flavor:
+      - "blinding white surface, almost unbearable sun glare"
+      - "salt crust that crackles underfoot"
+    typical_primary_economy: [mining]
+    properties:
+      travel_difficulty: very_high
+    fauna: [small_rodents, reptiles, arachnids, insects, scavengers, migratory_birds]
+    generation_affinities:
+      settlements: { small: medium, isolated: high }
+      places: { mineral_deposits: high, abandoned_settlements: medium, ancient_ruins: medium }
+
+  cold_desert:
+    name: { en: Cold desert, pt: Deserto frio }
+    color: "#B7C4C9"
+    initial_weight: 2
+    description: "Arid regions of low temperature, including polar deserts with extremely dry air"
+    climate_archetype: arid_cold
+    sensory_flavor:
+      - "dried, cracked ground, but air that cuts with cold"
+      - "fine dust lifted by icy winds"
+      - "air so dry it cracks the lips despite the cold"
+      - "absolute isolation, no sign of life for days"
+    typical_primary_economy: []
+    properties:
+      travel_difficulty: very_high
+    fauna: [small_rodents, arctic_hares, arctic_foxes, large_herbivores, scavengers, birds_of_prey, migratory_birds]
+    generation_affinities:
+      settlements: { small: high, isolated: high }
+      places: { ice_caves: high, abandoned_settlements: medium, ancient_ruins: medium }
+
+  arctic_tundra:
+    name: { en: Arctic tundra, pt: Tundra ártica }
+    color: "#8FA3A8"
+    initial_weight: 4
+    description: "Frozen ground (permafrost), low and sparse vegetation"
+    climate_archetype: polar
+    sensory_flavor:
+      - "absolute silence, broken only by the wind"
+      - "ground that gives way strangely, half-frozen beneath"
+      - "ground that looks firm but hides instability below"
+    typical_primary_economy: []
+    properties:
+      travel_difficulty: high
+    fauna: [small_rodents, arctic_hares, reindeer, musk_oxen, wolves, arctic_foxes, migratory_birds, birds_of_prey]
+    generation_affinities:
+      settlements: { small: high, nomadic: high }
+      places: { seasonal_camps: high, ancient_burial_sites: medium, isolated_ruins: medium }
+
+  alpine_tundra:
+    name: { en: Alpine tundra, pt: Tundra alpina }
+    color: "#9AA7C0"
+    initial_weight: 1
+    description: "High altitude, above the tree line"
+    climate_archetype: altitude
+    sensory_flavor:
+      - "thin air, heavy breathing even when standing still"
+      - "wind that cuts with no natural obstacle to slow it"
+    typical_primary_economy: []
+    properties:
+      travel_difficulty: very_high
+    fauna: [small_rodents, mountain_goats, wild_sheep, mountain_cats, birds_of_prey, alpine_birds]
+    generation_affinities:
+      settlements: { small: low, isolated: very_high }
+      places: { caves: medium, ice_caves: medium, ancient_ruins: low }
+
+  polar_ice_cap:
+    name: { en: Glacier / polar ice cap, pt: Geleira / Calota polar }
+    color: "#EAF2F6"
+    initial_weight: 2
+    description: "Permanent ice, a landscape with almost no visible life"
+    climate_archetype: polar
+    sensory_flavor:
+      - "deep cracks and groans echoing beneath the ice"
+      - "total whiteness that disorients any sense of distance"
+    typical_primary_economy: []
+    properties:
+      travel_difficulty: very_high
+    fauna: [polar_bears, seals, marine_mammals, seabirds, migratory_birds, small_cold_adapted_mammals]
+    generation_affinities:
+      settlements: { small: high, isolated: very_high }
+      places: { research_outposts: medium, abandoned_settlements: high, ice_caves: high }
+
+  mountain:
+    name: { en: Mountains, pt: Região montanhosa }
+    color: "#8B7BA8"
+    initial_weight: 4
+    description: "High ranges, steep terrain"
+    climate_archetype: altitude
+    sensory_flavor:
+      - "echo that multiplies any sound off the rock"
+      - "mist and clouds below the observer's level"
+    typical_primary_economy: [mining]
+    properties:
+      travel_difficulty: very_high
+    fauna: [small_rodents, mountain_goats, wild_sheep, deer, large_predators, mountain_cats, birds_of_prey, alpine_birds]
+    generation_affinities:
+      settlements: { small: high, isolated: very_high }
+      places: { caves: high, mineral_deposits: high, ancient_ruins: medium, abandoned_mines: high }
+
+  highland_plateau:
+    name: { en: Highland plateau, pt: Planalto elevado }
+    color: "#C48A6A"
+    initial_weight: 1
+    description: "Large high areas that are relatively flat"
+    climate_archetype: temperate_dry
+    sensory_flavor:
+      - "strong, constant wind with no barriers to hold it back"
+      - "abrupt temperature swing between sun and shade"
+    typical_primary_economy: []
+    properties:
+      travel_difficulty: medium
+    fauna: [small_rodents, hares, wild_sheep, wild_goats, wild_canids, birds_of_prey, alpine_birds]
+    generation_affinities:
+      settlements: { small: high, nomadic: medium }
+      places: { seasonal_camps: medium, ancient_ruins: medium, mineral_deposits: medium, ancient_burial_sites: medium }
+
+  volcanic_region:
+    name: { en: Volcanic region, pt: Região vulcânica continental }
+    color: "#5A3E3A"
+    initial_weight: 1
+    description: "Lava fields and old ash"
+    climate_archetype: volcanic
+    sensory_flavor:
+      - "fine ash covering everything, carried by the wind at every step"
+      - "occasional tremors, almost imperceptible underfoot"
+    typical_primary_economy: [mining]
+    properties:
+      travel_difficulty: very_high
+    fauna: [small_rodents, reptiles, insects, scavengers, wild_goats, birds_of_prey]
+    generation_affinities:
+      settlements: { small: medium, isolated: high }
+      places: { mineral_deposits: high, caves: high, ancient_ruins: medium, hot_springs: medium }

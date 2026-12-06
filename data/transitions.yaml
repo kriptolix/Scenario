@@ -1,0 +1,265 @@
+# Transition weights between biomes (v2 biome layer). Each row is the source biome; each value is the
+# affinity for the neighboring biome. A biome never transitions to itself. Rows total exactly 100
+# (relative weights rescaled, largest-remainder rounding, 2 decimals).
+# The special target "ocean" is the chance that a frontier becomes an ocean node.
+# The "ocean" row is reserved for later phases (v1 ocean nodes never expand).
+# Hub biomes (mountain, highland_plateau) were damped so they do not dominate generated maps.
+transitions:
+  tropical_rainforest:
+    tropical_seasonal_forest: 27.7
+    mangrove: 17.63
+    swamp: 15.12
+    savanna: 10.08
+    cerrado: 5.04
+    temperate_forest: 7.56
+    mountain: 7.05
+    highland_plateau: 1.01
+    volcanic_region: 2.52
+    ocean: 6.29
+  tropical_seasonal_forest:
+    tropical_rainforest: 25.97
+    savanna: 21.26
+    cerrado: 16.53
+    mangrove: 5.9
+    swamp: 5.9
+    grassland: 5.9
+    temperate_forest: 4.73
+    mountain: 4.13
+    highland_plateau: 1.42
+    volcanic_region: 2.36
+    ocean: 5.9
+  temperate_forest:
+    tropical_rainforest: 5.74
+    tropical_seasonal_forest: 2.88
+    boreal_forest: 20.12
+    grassland: 20.12
+    mediterranean_scrub: 8.62
+    steppe: 8.62
+    mountain: 10.05
+    swamp: 10.05
+    peatland: 4.31
+    highland_plateau: 2.3
+    ocean: 7.19
+  boreal_forest:
+    temperate_forest: 22.15
+    arctic_tundra: 22.15
+    peatland: 12.66
+    mountain: 11.08
+    steppe: 9.49
+    polar_ice_cap: 3.16
+    swamp: 6.33
+    highland_plateau: 1.9
+    alpine_tundra: 4.75
+    ocean: 6.33
+  mangrove:
+    tropical_rainforest: 18.75
+    swamp: 18.75
+    tropical_seasonal_forest: 7.5
+    savanna: 5
+    ocean: 50
+  swamp:
+    tropical_rainforest: 15.15
+    temperate_forest: 15.15
+    boreal_forest: 7.58
+    mangrove: 22.73
+    grassland: 7.58
+    savanna: 7.58
+    peatland: 9.09
+    tropical_seasonal_forest: 7.57
+    ocean: 7.57
+  peatland:
+    boreal_forest: 27.85
+    arctic_tundra: 25.07
+    swamp: 19.5
+    temperate_forest: 11.14
+    steppe: 4.18
+    mountain: 3.9
+    polar_ice_cap: 2.79
+    ocean: 5.57
+  grassland:
+    temperate_forest: 21.84
+    savanna: 18.72
+    steppe: 18.72
+    mediterranean_scrub: 7.81
+    mountain: 5.46
+    highland_plateau: 2.49
+    cerrado: 6.24
+    rocky_desert: 4.68
+    swamp: 3.12
+    boreal_forest: 3.12
+    ocean: 7.8
+  savanna:
+    tropical_seasonal_forest: 15.46
+    tropical_rainforest: 7.73
+    grassland: 19.33
+    steppe: 12.89
+    cerrado: 18.04
+    sandy_desert: 9.02
+    rocky_desert: 5.15
+    swamp: 3.87
+    mangrove: 2.58
+    highland_plateau: 2.06
+    ocean: 3.87
+  steppe:
+    grassland: 21.83
+    savanna: 8.73
+    temperate_forest: 7.28
+    sandy_desert: 10.19
+    rocky_desert: 11.65
+    cold_desert: 8.73
+    highland_plateau: 4.66
+    arctic_tundra: 4.37
+    mountain: 5.09
+    mediterranean_scrub: 4.37
+    salt_desert: 4.37
+    boreal_forest: 5.82
+    ocean: 2.91
+  cerrado:
+    savanna: 31.89
+    tropical_seasonal_forest: 23.92
+    grassland: 9.56
+    tropical_rainforest: 6.38
+    rocky_desert: 7.98
+    highland_plateau: 5.1
+    mountain: 5.59
+    swamp: 4.79
+    ocean: 4.79
+  mediterranean_scrub:
+    grassland: 18.46
+    temperate_forest: 18.46
+    steppe: 9.23
+    sandy_desert: 7.69
+    rocky_desert: 12.31
+    mountain: 10.77
+    highland_plateau: 3.08
+    savanna: 4.62
+    ocean: 15.38
+  sandy_desert:
+    rocky_desert: 31.6
+    salt_desert: 14.87
+    steppe: 14.86
+    savanna: 11.16
+    highland_plateau: 3.72
+    mountain: 5.21
+    volcanic_region: 3.72
+    cold_desert: 5.57
+    ocean: 9.29
+  rocky_desert:
+    sandy_desert: 31.06
+    steppe: 12.42
+    mountain: 13.05
+    highland_plateau: 6.21
+    salt_desert: 7.77
+    grassland: 4.65
+    mediterranean_scrub: 6.22
+    cold_desert: 6.22
+    volcanic_region: 6.2
+    cerrado: 3.1
+    ocean: 3.1
+  salt_desert:
+    sandy_desert: 33.29
+    rocky_desert: 26.63
+    steppe: 13.32
+    highland_plateau: 5.32
+    cold_desert: 13.31
+    mountain: 2.8
+    ocean: 5.33
+  cold_desert:
+    steppe: 20.17
+    rocky_desert: 17.29
+    highland_plateau: 6.92
+    arctic_tundra: 17.29
+    salt_desert: 8.65
+    mountain: 8.07
+    alpine_tundra: 8.64
+    polar_ice_cap: 7.21
+    sandy_desert: 2.88
+    ocean: 2.88
+  arctic_tundra:
+    boreal_forest: 22.66
+    peatland: 18.13
+    cold_desert: 12.09
+    polar_ice_cap: 21.15
+    alpine_tundra: 9.06
+    mountain: 6.34
+    steppe: 4.53
+    ocean: 6.04
+  alpine_tundra:
+    mountain: 55.4
+    highland_plateau: 4.43
+    arctic_tundra: 8.31
+    cold_desert: 8.31
+    polar_ice_cap: 8.31
+    boreal_forest: 5.53
+    steppe: 4.16
+    temperate_forest: 4.16
+    ocean: 1.39
+  polar_ice_cap:
+    arctic_tundra: 34.97
+    cold_desert: 26.22
+    alpine_tundra: 10.49
+    mountain: 7.34
+    boreal_forest: 3.5
+    peatland: 3.49
+    ocean: 13.99
+  mountain:
+    alpine_tundra: 16.09
+    temperate_forest: 11.49
+    boreal_forest: 11.49
+    grassland: 5.75
+    steppe: 5.75
+    rocky_desert: 11.49
+    highland_plateau: 4.6
+    cold_desert: 4.6
+    arctic_tundra: 3.45
+    volcanic_region: 6.9
+    tropical_rainforest: 3.45
+    tropical_seasonal_forest: 2.3
+    mediterranean_scrub: 6.89
+    polar_ice_cap: 3.45
+    ocean: 2.3
+  highland_plateau:
+    steppe: 15.5
+    grassland: 10.34
+    mountain: 10.85
+    rocky_desert: 12.92
+    cold_desert: 7.76
+    savanna: 5.17
+    salt_desert: 5.17
+    sandy_desert: 5.17
+    temperate_forest: 5.17
+    cerrado: 7.75
+    mediterranean_scrub: 5.17
+    alpine_tundra: 3.87
+    volcanic_region: 3.87
+    ocean: 1.29
+  volcanic_region:
+    mountain: 30.21
+    highland_plateau: 4.83
+    rocky_desert: 18.12
+    sandy_desert: 6.04
+    tropical_rainforest: 6.04
+    tropical_seasonal_forest: 4.54
+    temperate_forest: 4.54
+    boreal_forest: 3.02
+    mediterranean_scrub: 4.53
+    grassland: 6.04
+    ocean: 12.09
+  ocean:
+    tropical_rainforest: 5.56
+    tropical_seasonal_forest: 2.78
+    temperate_forest: 11.11
+    boreal_forest: 11.11
+    mangrove: 13.89
+    swamp: 5.56
+    grassland: 5.55
+    savanna: 5.55
+    steppe: 2.78
+    mediterranean_scrub: 8.33
+    sandy_desert: 2.78
+    rocky_desert: 2.78
+    cold_desert: 2.78
+    arctic_tundra: 2.78
+    polar_ice_cap: 8.33
+    mountain: 2.78
+    volcanic_region: 5.55

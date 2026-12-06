@@ -1,0 +1,78 @@
+# Parameters of the narrative layers (heuristic, no language model). Everything here balances *which* origin fits an entity.
+# The deterministic layers decide what is eligible and how likely it is; the random draw only chooses among the eligible.
+
+tags:                              # groups of content that is off unless the setting wants it
+  magic: false
+
+entity_types: [territory, region, settlement, route]
+
+influence:                         # rings of cells around an entity that count as "nearby"
+  settlement: 3
+  route: 2
+  region: 1
+  territory: 1
+  volcano_extra_rings: 4           # volcanoes are felt from further away
+  island_search_cells: 14          # an island counts as nearby when its closest cell is within this many cell spacings
+
+thresholds:
+  mountain_elevation_m: 1200       # peaks start here
+  high_altitude_m: 800
+  cold_temp_c: 4
+  freezing_temp_c: -5
+  wet_precip_mm: 1400
+  humid_precip_mm: 900
+  dry_precip_mm: 500
+  dry_months: 4
+  high_latitude: 55
+  seasonal_amplitude_c: 18
+  stormy: { precip_mm: 1000, temp_c: 12 }
+  wet_ground_wetness: 0.7
+  fertile: 0.35
+  fruitful_temp_c: 8
+  ore_rich: 0.35
+  timber_rich: 0.45
+  vegetated_timber: 0.1
+  pastoral: 0.45
+  fishing: 0.35
+  waterfall_drop_m: 120            # elevation step across a river edge that makes it a waterfall
+  valley_depth_m: 120              # a cell this much lower than its surroundings, in rough country
+  peninsula_sea_fraction: 0.5      # share of water neighbors that makes a coastal cell a headland
+  forest_share: 0.4
+  mountainous_share: 0.3
+  flat_slope: 0.05
+  viewpoint_rise_m: 150
+  central_fraction: 0.25           # within this share of the map diagonal from the land's center
+  big_river_order: 2
+  biome_border_share: 0.2          # two biomes each covering this share of the area make a border
+
+category_weights:                  # how well each category suits each entity type
+  territory:  {homage: 3.0, geography: 1.2, climate: 0.4, fauna_flora: 0.8, historical_event: 2.0, religion: 1.2, economy: 0.8, culture: 2.5, architecture: 0.6, conflict: 1.5, supernatural: 0.5, orientation: 1.0, sensory: 0.5, linguistic: 1.5, chance: 0.6}
+  region:     {homage: 0.8, geography: 3.0, climate: 1.6, fauna_flora: 1.6, historical_event: 0.8, religion: 0.6, economy: 1.0, culture: 1.2, architecture: 0.4, conflict: 0.6, supernatural: 0.8, orientation: 1.4, sensory: 1.4, linguistic: 0.8, chance: 0.4}
+  settlement: {homage: 1.6, geography: 2.4, climate: 0.7, fauna_flora: 1.0, historical_event: 1.3, religion: 1.0, economy: 1.6, culture: 0.8, architecture: 1.3, conflict: 0.8, supernatural: 0.5, orientation: 0.8, sensory: 0.8, linguistic: 1.0, chance: 0.8}
+  route:      {homage: 0.4, geography: 2.0, climate: 0.5, fauna_flora: 0.5, historical_event: 0.6, religion: 0.6, economy: 3.0, culture: 0.3, architecture: 1.0, conflict: 0.8, supernatural: 0.3, orientation: 3.0, sensory: 0.6, linguistic: 0.4, chance: 0.4}
+
+diversity:                         # keeps a map from naming everything after the same thing
+  origin_reuse_penalty: 0.55       # weight multiplier for each earlier use of the same origin among entities of the same type
+  category_reuse_penalty: 0.93     # same for the category
+  reference_reuse_penalty: 0.5     # same for the concrete reference (e.g. the same river already names another settlement)
+  max_reference_uses: 3            # a river, mountain... names at most this many entities of a type
+
+reference_choice:
+  top_candidates: 3                # the concrete reference is drawn among the best few (closest, most significant)
+
+fauna:
+  dangerous: [large_predators, medium_predators, bears, wolves, polar_bears, mountain_cats, wild_canids, arachnids, aquatic_reptiles]
+  domesticable: [grazing_herbivores, large_herbivores, wild_sheep, wild_goats, wild_boars, reindeer, musk_oxen, wild_herbivores]
+
+biome_groups:                      # families used by the geography and sensory origins
+  forest: [tropical_rainforest, tropical_seasonal_forest, temperate_forest, boreal_forest]
+  swamp: [swamp, peatland, mangrove]
+  desert: [sandy_desert, rocky_desert, salt_desert, cold_desert]
+  grass: [grassland, steppe, savanna, cerrado]
+  canyon_country: [rocky_desert, highland_plateau]
+  rough: [mountain, highland_plateau, alpine_tundra, rocky_desert, cold_desert, volcanic_region]
+  polar: [polar_ice_cap, arctic_tundra]
+
+landmarks:                         # sparse, stable pseudo-random landmarks (a cell holds one when hash(cell) % modulo == 0)
+  cave: { modulo: 7, min_relief: hills }
+  rock_formation: { modulo: 6, min_relief: hills }

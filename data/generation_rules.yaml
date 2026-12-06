@@ -1,0 +1,297 @@
+# Balancing parameters for the layered terrain generator (spec 9.4).
+# Nothing here is hard-coded in the engine: change a value and regenerate.
+# Keys marked "(ext)" are implementation extensions that the spec leaves open.
+
+limits:                          # (ext) bounds applied to presets and custom scenarios
+  land_cells: [2500, 6000]
+  land_fraction: [0.1, 0.9]
+
+scenarios:                       # presets of spec section 4
+  island_nation:
+    land_km2: 100000
+    land_cells: 2500
+    land_fraction: 0.45
+    latitude: [48, 60]
+    landmass: { archetype: compact, main_islands: [1, 2], island_fraction_max: 0.06 }
+    wind: { prevailing: west_to_east }
+    rain_regime: uniform
+  japan_like:
+    land_km2: 380000
+    land_cells: 4000
+    land_fraction: 0.35
+    latitude: [30, 45]
+    landmass: { archetype: arc, main_islands: [3, 5], island_fraction_max: 0.08 }
+    wind: { prevailing: west_to_east }
+    rain_regime: summer_wet
+  large_country:
+    land_km2: 650000
+    land_cells: 4500
+    land_fraction: 0.45
+    latitude: [42, 52]
+    landmass: { archetype: compact, main_islands: [1, 2], island_fraction_max: 0.05 }
+    wind: { prevailing: west_to_east }
+    rain_regime: winter_wet_south
+  europe_like:
+    land_km2: 10000000
+    land_cells: 6000
+    land_fraction: 0.45
+    latitude: [36, 71]
+    landmass: { archetype: peninsular, main_islands: [1, 2], island_fraction_max: 0.06 }
+    wind: { prevailing: west_to_east }
+    rain_regime: winter_wet_south
+
+mesh:
+  map_size: [1600, 1000]
+  relaxation_iterations: 2
+  min_shared_edge_ratio: 0.05
+  sea_margin_cells: 4
+
+landmass:
+  coast_roughness: 0.5
+  max_inland_sea_fraction: 0.01
+  min_inland_sea_cells: 40        # (ext) enclosed seas smaller than this are always filled (they are lakes at best)
+  min_island_cells: 4
+  area_tolerance: 0.02
+  noise_amplitude: 0.35           # (ext) fractal noise added to the land potential (scaled by coast_roughness)
+  noise_scale_cells: 14           # (ext) wavelength of the coastline noise
+  gap_depth: 0.92                 # (ext) how deeply the noise dips that split an arc into islands cut the potential
+  gap_width: 0.03                 # (ext) width of those dips along the spine (0..1 of its length)
+  lobes: [1, 3]                   # (ext) number of elongated lobes of a peninsular landmass
+
+relief:
+  ranges: { count: [2, 4], length_pct_of_map: [0.3, 0.8], width_cells: [4, 9] }
+  noise: { amplitude_m: 350, scale_cells: 10 }
+  max_elevation_m: 3500
+  coast_ramp_m_per_100km: 40     # (ext) gentle ramp with distance from the coast
+  ramp_max_m: 170                 # (ext)
+  ridge_height_m: [1800, 3300]    # (ext)
+  volcanic: { probability: 0.15, count: [0, 3], radius_cells: 3, height_m: [900, 1700] }
+  smoothing_passes: 2
+  slope_ref: 0.5                  # (ext) tangent of the terrain angle that maps to slope = 1
+  sea_floor_m: [-120, -3000]      # (ext) shallow value at the coast and deep value far offshore
+
+climate:
+  sea_level_temp_c: { equator: 27, pole: -20 }
+  temp_lat_exponent: 1.0          # (ext) sea-level temperature ~ pole + (eq-pole) * cos(lat)^exponent
+  lapse_rate_c_per_km: 6.5
+  sea_moderation: { delta_c: 1.0, decay_km: 150 }   # (ext) small warming near the sea
+  seasonal_amplitude_c: { coastal: 8, continental: 25 }
+  continental_km: 700             # (ext) distance to sea at which the amplitude is fully continental
+  moisture: { decay_per_cell: 0.03, orographic_gain: 0.8, rain_shadow_loss: 0.6 }
+  precip_floor: 0.35              # (ext) share of the latitude-band precipitation kept even with zero moisture
+  precip_range_mm: [50, 4500]
+  precip_by_latitude:             # (ext) configurable curve: wet tropics, dry subtropics, moderate mid-latitudes
+    - [0, 2400]
+    - [10, 2000]
+    - [20, 1100]
+    - [28, 700]
+    - [35, 1100]
+    - [45, 1250]
+    - [55, 1000]
+    - [65, 700]
+    - [75, 400]
+    - [90, 200]
+  regime_precip_gain: { summer_wet: 1.35, winter_wet: 1.0, uniform: 1.0 }   # (ext) monsoon summers bring extra rain
+  maritime_gain: 1.6              # (ext) multiplier of the moisture term (sea air is wetter than the latitude mean)
+  orographic_mm_per_100m: 55      # (ext) precipitation gained per 100 m of rise (scaled by upwind moisture)
+  dry_month_threshold_mm: 60
+  dry_months_curve:               # (ext) monotone curve: annual precipitation -> dry months (before regime offset)
+    - [0, 12]
+    - [150, 9.5]
+    - [300, 7]
+    - [500, 5]
+    - [800, 3.2]
+    - [1100, 2]
+    - [1600, 0.8]
+    - [2500, 0]
+  dry_months_temp_ref_c: [0, 15]   # (ext) dry months scale from cold_dry_floor (<= first value) to 1 (>= second value)
+  cold_dry_floor: 0.15            # (ext)
+  regime_dry_offset: { summer_wet: 0.0, winter_wet: 0.5, uniform: 0.0 }   # (ext)
+  winter_wet_max_lat: 46          # (ext) the "south" of winter_wet_south
+  tropical_uniform_lat: 12        # (ext) near the equator the regime is uniform
+  archetype_rules:                # (ext) first matching rule wins; values come from biomes.yaml
+    - { archetype: volcanic,           volcanic: true }
+    - { archetype: altitude,           relief: [mountain, high_mountain] }
+    - { archetype: polar,              temp: [-100, -8] }
+    - { archetype: arid_hot,           temp: [10, 100],  precip: [0, 300] }
+    - { archetype: arid_cold,          temp: [-100, 10], precip: [0, 300] }
+    - { archetype: tropical_humid,     temp: [20, 100],  dry_months: [0, 2.99] }
+    - { archetype: tropical_seasonal,  temp: [20, 100] }
+    - { archetype: mediterranean,      temp: [10, 22],   dry_months: [3, 12], rain_regime: winter_wet }
+    - { archetype: cold_boreal,        temp: [-100, 4] }
+    - { archetype: temperate_dry,      temp: [-100, 100], precip: [0, 700] }
+    - { archetype: temperate_humid }
+
+hydrology:
+  river_threshold_percentile: 0.88   # spec default 0.92; 0.88 gives longer river networks at 2,500-6,000 land cells
+  lake_min_cells: 3
+  lake_per_1000_land_cells: 1.6   # (ext) only the most significant depressions hold a lake
+  lake_max_cells: 14              # (ext) a lake never exceeds this size: broader depressions become river reaches / wet ground
+  min_river_edges: 4              # (ext) shorter river fragments are dropped
+  wetness_weights: { flow: 0.5, flatness: 0.3, rain: 0.2 }
+  lake_min_depth_m: 20            # (ext) minimum fill depth for a cell to count as part of a depression
+  endorheic_precip_mm: 350        # (ext) closed basins drier than this become endorheic salt flats
+  near_water_wetness_boost: 0.25  # (ext) added within one ring of lakes and river mouths
+  flatness_slope_ref: 0.25        # (ext) slope at which flatness reaches zero
+  depression_wetness_boost: 0.2   # (ext) small filled depressions that do not become lakes raise wetness
+  lake_core_depth_ratio: 0.4      # (ext) cells deeper than this share of the maximum fill depth hold the lake
+  fill_epsilon_m: 0.0001          # (ext) epsilon of the priority-flood fill (keeps flats drainable)
+
+biome:
+  macro_cell_size: 16
+  cohesion: 3.0
+  ocean_reference_weight: 10
+  min_region_cells: 3
+  smoothing_passes: 2
+  flag_prior_boost: 8.0           # (ext) prior multiplier when a flag niche (volcanic, endorheic) matches
+  transition_scale: auto          # (ext) transition weights are divided by this (auto = 100 / number of biomes)
+  smoothing_majority: 0.6         # (ext) share of boundary needed for a majority flip
+  niche_enclave_biomes: [peatland, salt_desert, volcanic_region]
+
+solver:
+  collapse: min_entropy
+  noise: 0.15
+  window_radius: 3
+  max_window_retries: 6
+  contingency: relax_transitions   # relax_transitions | nearest_valid | log_only
+
+territory:
+  count: [3, 8]                   # number of territories (a kingdom, a clan, a gang's turf: the generator does not care)
+  size_pct: [4, 35]               # size budget of each, as a share of the land
+  friction: { lowland: 1.0, hills: 1.3, highland: 1.8, mountain: 3.5, high_mountain: 6.0 }
+  river_crossing_penalty: 1.5
+  biome_edge_discount: 0.3
+  travel_difficulty_cost: { low: 0.0, medium: 0.2, high: 0.5, very_high: 1.0 }
+  seed_spacing_cells: 12
+  size_balance: 0.7
+  island_policy: attach_to_nearest  # attach_to_nearest | own_territory
+  smoothing_passes: 6
+  smoothing_majority: 0.5         # (ext) share of a cell's boundary that must point to another territory to flip it
+  opening_radius: 2               # (ext) rings of the structuring element: territory parts narrower than ~2R+1 cells are tongues
+  opening_passes: 2               # (ext) passes of morphological opening that remove tentacles and necks 1-2 cells wide
+  spur_max_same_neighbors: 2      # (ext) cells joined to their own territory by <= this many neighbors are spurs and get pruned
+  budget_sigma: 0.35              # (ext) log-normal spread of size budgets
+  balance_tolerance: 0.15         # (ext) 15% as in spec 10.7
+  balance_max_iterations: 40      # (ext)
+  productivity:                   # (ext) fertility ingredients (spec 10.7.1)
+    economy: { agricultural: 1.0, trade: 0.8, fishing: 0.6, mining: 0.45, none: 0.25 }
+    travel_difficulty: { low: 1.0, medium: 0.8, high: 0.5, very_high: 0.25 }
+    relief: { lowland: 1.0, hills: 0.85, highland: 0.6, mountain: 0.3, high_mountain: 0.1 }
+    water_access: { river: 1.0, lake: 1.0, coast: 0.9, none: 0.5 }
+  seat_bonus: { confluence: 1.5, coast: 1.3, hills: 1.2, basin_center: 1.2 }   # (ext)
+  barrier_snap_passes: 2          # (ext) passes that move borders onto rivers and ridges
+  min_fertility: 0.02             # (ext) floor so that barren land can still host a seat
+
+region:                           # (ext) natural regions: coherent physical units (basin, relief, climate, biome)
+  cells_per_region: 130           # target: one region per this many land cells
+  min_cells: 25                   # smaller pieces are always absorbed
+  max_cells: 600                  # larger regions are split along their weakest internal divide
+  weights:                        # dissimilarity between neighboring pieces
+    basin: 0.30                   # different drainage basin
+    temp: 0.15
+    precip: 0.15
+    elevation: 0.15
+    biome: 0.15                   # different dominant biome
+    ridge: 0.10                   # boundary lies on a ridge line
+  basin_min_order: 3              # a region is a "river_basin" when its main river reaches this Strahler order
+  coastal_share: 0.4              # a region is "coast" when at least this share of its cells touch the sea
+  wetland_wetness: 0.7            # mean wetness for "wetlands"
+  island_max_cells: 250           # a land component this small with a single region is an "island"
+
+pipeline:                         # (ext)
+  stages: [mesh, landmass, relief, climate, hydrology, biome, resources, region, territory, settlement, routes]
+
+derived:                          # (ext) thresholds for derived geography (spec 8.7)
+  ridge_step_m: 250               # elevation step between neighbors that makes a border a "ridge"
+  position_grid: 3                # coarse position descriptor uses a 3 x 3 grid
+
+resources:                        # (ext) per-cell raw resources, each 0..1 (spec of this phase)
+  biome_factors:                  # timber / game / soil quality by biome
+    tropical_rainforest:      { timber: 1.00, game: 0.60, soil: 0.40 }
+    tropical_seasonal_forest: { timber: 0.80, game: 0.70, soil: 0.70 }
+    temperate_forest:         { timber: 0.90, game: 0.80, soil: 0.80 }
+    boreal_forest:            { timber: 0.70, game: 0.70, soil: 0.25 }
+    mangrove:                 { timber: 0.30, game: 0.40, soil: 0.20 }
+    swamp:                    { timber: 0.15, game: 0.50, soil: 0.20 }
+    peatland:                 { timber: 0.05, game: 0.30, soil: 0.15 }
+    grassland:                { timber: 0.03, game: 0.60, soil: 1.00 }
+    savanna:                  { timber: 0.15, game: 0.90, soil: 0.60 }
+    steppe:                   { timber: 0.02, game: 0.60, soil: 0.70 }
+    cerrado:                  { timber: 0.25, game: 0.60, soil: 0.50 }
+    mediterranean_scrub:      { timber: 0.30, game: 0.40, soil: 0.60 }
+    sandy_desert:             { timber: 0.00, game: 0.05, soil: 0.03 }
+    rocky_desert:             { timber: 0.00, game: 0.08, soil: 0.04 }
+    salt_desert:              { timber: 0.00, game: 0.02, soil: 0.00 }
+    cold_desert:              { timber: 0.00, game: 0.15, soil: 0.05 }
+    arctic_tundra:            { timber: 0.02, game: 0.50, soil: 0.05 }
+    alpine_tundra:            { timber: 0.03, game: 0.30, soil: 0.05 }
+    polar_ice_cap:            { timber: 0.00, game: 0.10, soil: 0.00 }
+    mountain:                 { timber: 0.15, game: 0.30, soil: 0.05 }
+    highland_plateau:         { timber: 0.10, game: 0.40, soil: 0.35 }
+    volcanic_region:          { timber: 0.10, game: 0.20, soil: 0.60 }
+  soil:
+    slope_penalty: 0.9            # fertile land is multiplied by (1 - slope_penalty * slope)
+    floodplain_bonus: 0.15        # added next to rivers and lakes
+    growing_temp_c: [-2, 10]      # growing season factor rises from 0 to 1 over this mean temperature range
+    growing_precip_mm: [150, 500] # ... and over this precipitation range
+    waterlogged_wetness: 0.9      # above this wetness the ground is too wet to farm
+  ore:
+    relief_weight: { lowland: 0.05, hills: 0.35, highland: 0.6, mountain: 1.0, high_mountain: 0.8 }
+    volcanic_boost: 1.3
+    noise_scale_cells: 5          # size of ore districts
+    vein_threshold: 0.15          # noise above this holds ore; smaller values -> richer maps
+    vein_softness: 0.45
+  fish:
+    sea_reach_cells: 5            # fishing grounds extend this far from the coast
+    lake: 0.8
+    lake_shore: 0.5
+    river_per_order: 0.12
+    river_max: 0.5
+    cold_boost: 0.3               # cold seas are richer
+  salt:
+    endorheic: 1.0                # dry salt flats and saline lakes
+    evaporation_max: 0.6          # sea-salt pans on warm, dry coasts
+    evaporation_precip_mm: 900
+    evaporation_min_temp_c: 12
+    rock_salt_threshold: 0.8      # sparse rock-salt domes in hills and highlands (noise above this)
+    rock_salt_value: 0.5
+    noise_scale_cells: 6
+
+settlement:                       # (ext) settlement hierarchy by size; harbor is an attribute, not a category
+  per_1000_land_cells: { metropolis: 2.0, city: 5.0, town: 16.0, harbor_town: 5.0, mining_town: 2.5 }
+  spacing_cells: { metropolis: 14, city: 8, town: 4, harbor_town: 7, mining_town: 5 }   # minimum distance to any other settlement
+  min_per_territory: { metropolis: 1 }
+  min_per_region: { town: 1 }     # every natural region has at least one settlement, its regional center
+  min_score: 0.12                 # sites scoring below this are never settled
+  score_weights: { soil: 0.28, water: 0.20, diversity: 0.12, harbor: 0.09, confluence: 0.06, river_mouth: 0.06, defense: 0.05, fish: 0.04, ore: 0.10 }
+  water_access: { river: 1.0, lake: 0.9, near_river: 0.7, coast: 0.45, none: 0.15 }
+  selection_power: 2.0            # candidates are drawn with probability ~ score^power
+  harbor: { min_quality: 0.3, ideal_sea_fraction: 0.4 }   # a bay: about 40% of the neighbors are water
+  mining: { min_ore: 0.45, min_access: 0.25, min_score: 0.05 }   # ore-rich ground can be settled even when the soil is poor
+  population:                     # estimate range by category; the position inside it follows the site score
+    metropolis: [60000, 250000]
+    city: [12000, 60000]
+    town: [1500, 12000]
+  coastal_city_harbor: true       # coastal metropolises and cities always have a port (harbor quality only decides how good it is)
+  capital: { from: metropolis, weighting: score }          # lottery among the metropolises of each territory
+  resource_radius_rings: 2        # rings of neighbor cells whose resources a settlement can reach
+  resource_report_min: 0.35       # resources below this are left out of a settlement's profile
+
+
+routes:                           # (ext) roads and sea lanes between settlements
+  tiers:                          # which settlements each land tier connects
+    trade_road: [metropolis, city]
+    road: [metropolis, city, town]
+  friction: { lowland: 1.0, hills: 1.3, highland: 1.8, mountain: 3.2, high_mountain: 5.5 }
+  slope_penalty: 1.2              # friction *= 1 + slope_penalty * slope
+  biome_difficulty: { low: 1.0, medium: 1.25, high: 1.8, very_high: 3.0 }   # from biomes.yaml travel_difficulty
+  wet_ground: { wetness: 0.75, factor: 1.8 }
+  river_crossing_cells: { order_1: 0.6, order_2: 1.8, order_3_plus: 3.5 }   # extra cost, in cell-steps
+  ford_max_order: 1               # rivers up to this Strahler order are forded, larger ones need a bridge
+  reuse_discount: 0.45            # cost multiplier on cells already carrying a road (roads merge instead of running in parallel)
+  jitter: 0.12                    # smooth random variation of the terrain cost: roads meander, seeds matter
+  detour_ratio: { trade_road: 1.5, road: 1.9, sea_route: 1.5 }   # a link is added only if the existing network is this much longer
+  neighbors: { trade_road: 5, road: 6, sea_route: 3 }            # candidate links per settlement (nearest by travel cost)
+  speed_km_per_day: { trade_road: 32, road: 26, sea_route: 120 } # on effective km (already weighted by terrain)
+  sea: { near_land_factor: 1.3, max_leg_cells: 60, land_alternative_ratio: 3.0 }   # skip a sea lane when a road is less than this many times longer
+  pass: { min_rise_m: 350, window: 2, max_per_route: 3, min_relief: highland }

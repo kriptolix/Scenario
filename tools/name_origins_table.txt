@@ -1,0 +1,296 @@
+# id | for (T=territory R=region S=settlement O=route; empty = category default) | needs | boost | sea(s) | weight | pt-BR | English
+@homage | Homenagens e personagens históricos | Homages and historical figures | TRSO
+homage.founder|S|||||Nomeado em homenagem ao fundador do assentamento.|Named in honor of the founder of the place.
+homage.ruler||||||Nomeado em homenagem a um antigo governante.|Named in honor of a former ruler.
+homage.national_hero||||||Nomeado em homenagem a um herói nacional.|Named in honor of a national hero.
+homage.military_leader||||||Nomeado em homenagem a um líder militar.|Named in honor of a military leader.
+homage.religious_figure||||||Nomeado em homenagem a uma figura religiosa.|Named in honor of a religious figure.
+homage.martyr|TRS|||||Nomeado em homenagem a um mártir.|Named in honor of a martyr.
+homage.explorer||| coastal*1.5|s||Nomeado em homenagem a um explorador.|Named in honor of an explorer.
+homage.conqueror|TRS||border*1.5|||Nomeado em homenagem a um conquistador.|Named in honor of a conqueror.
+homage.former_landowner|RSO|||||Nomeado em homenagem a um antigo proprietário das terras.|Named in honor of a former owner of the land.
+homage.noble_family|TRS|||||Nomeado em homenagem a uma família nobre.|Named in honor of a noble family.
+homage.dynasty|TR|||||Nomeado em homenagem a uma dinastia.|Named in honor of a dynasty.
+homage.sage|RS||city_or_larger*2|||Nomeado em homenagem a um sábio ou acadêmico.|Named in honor of a sage or scholar.
+homage.famous_artisan|SO||town_or_larger*1.5|||Nomeado em homenagem a um artesão famoso.|Named in honor of a famous craftsman.
+homage.historic_rebel|TRS|||||Nomeado em homenagem a um rebelde histórico.|Named in honor of a historical rebel.
+homage.legendary_figure||||||Nomeado em homenagem a um personagem lendário.|Named in honor of a legendary figure.
+homage.former_enemy_figure||||| 0.5|Nomeado em homenagem a um antigo inimigo.|Named in honor of a former enemy.
+homage.revered_ancestor|TRS|||||Nomeado em homenagem a um ancestral venerado.|Named in honor of a revered ancestor.
+homage.foreign_leader|TSO||has_neighbor_territory*1.5,coastal*1.3|||Nomeado em homenagem a um líder estrangeiro.|Named in honor of a foreign leader.
+homage.miraculous_child|S||||0.5|Nomeado em homenagem a uma criança considerada milagrosa.|Named in honor of a child believed to be miraculous.
+homage.missing_person|RS||||0.5|Nomeado em homenagem a uma pessoa desaparecida.|Named in honor of a person who disappeared.
+@geography | Geografia e características naturais | Geography and natural features | TRSO
+geo.mountain||near_mountain|mountainous*2,high_altitude*1.3|||Nomeado em referência a uma montanha próxima.|Named in reference to a nearby mountain.
+geo.river||near_river|on_river*2|||Nomeado em referência a um rio importante.|Named in reference to an important river.
+geo.lake||near_lake||||Nomeado em referência a um lago.|Named in reference to a lake.
+geo.forest||near_forest|forested*1.5|||Nomeado em referência a uma floresta.|Named in reference to a forest.
+geo.valley||near_valley||||Nomeado em referência a um vale.|Named in reference to a valley.
+geo.plain||near_plain|flat*1.5|||Nomeado em referência a uma planície.|Named in reference to a plain.
+geo.gorge|RSO|near_gorge||||Nomeado em referência a um desfiladeiro.|Named in reference to a gorge.
+geo.waterfall|RSO|near_waterfall||||Nomeado em referência a uma cachoeira.|Named in reference to a waterfall.
+geo.cave|RS|near_cave||||Nomeado em referência a uma caverna.|Named in reference to a cave.
+geo.rock_formation|RSO|near_rock_formation||||Nomeado em referência a uma formação rochosa peculiar.|Named in reference to a peculiar rock formation.
+geo.island||near_island||s||Nomeado em referência a uma ilha próxima.|Named in reference to a nearby island.
+geo.peninsula||near_peninsula||s||Nomeado em referência a uma península.|Named in reference to a peninsula.
+geo.swamp||near_swamp||||Nomeado em referência a um pântano.|Named in reference to a swamp.
+geo.spring|RSO|near_spring||||Nomeado em referência a uma nascente.|Named in reference to a spring.
+geo.hot_springs|RS|near_hot_springs||||Nomeado em referência a uma região de águas termais.|Named in reference to an area of hot springs.
+geo.tree_forest||near_forest,timber_rich||||Nomeado em referência a uma floresta de árvores específicas.|Named in reference to a forest of a particular kind of tree.
+geo.coast||near_coast||s||Nomeado em referência a uma costa ou praia característica.|Named in reference to a distinctive coast or beach.
+geo.volcanic||near_volcano||||Nomeado em referência a uma formação vulcânica.|Named in reference to a volcanic formation.
+geo.canyons||near_canyon||||Nomeado em referência a uma região de cânions.|Named in reference to an area of canyons.
+geo.altitude|S|high_altitude||||Nomeado em referência à altitude do assentamento.|Named in reference to the altitude of the place.
+@climate | Clima e fenômenos naturais | Climate and natural phenomena | TRSO
+clim.recurring||||s||Nomeado por causa de um fenômeno climático recorrente.|Named because of a recurring weather phenomenon.
+clim.historic_storm|||coastal*1.5|s||Nomeado por causa de uma tempestade histórica.|Named because of a historic storm.
+clim.snowfall||cold||||Nomeado por causa de nevascas frequentes.|Named because of frequent snowstorms.
+clim.winds||windy||s||Nomeado por causa de ventos característicos.|Named because of characteristic winds.
+clim.fog||foggy||||Nomeado por causa de neblina persistente.|Named because of persistent fog.
+clim.rains||wet||||Nomeado por causa de chuvas abundantes.|Named because of abundant rain.
+clim.droughts||dry||||Nomeado por causa de secas históricas.|Named because of historic droughts.
+clim.long_season||seasonal||||Nomeado por causa de uma estação especialmente longa.|Named because of an especially long season.
+clim.auroras||high_latitude||||Nomeado por causa de auroras frequentes.|Named because of frequent auroras.
+clim.lightning||stormy||||Nomeado por causa de relâmpagos recorrentes.|Named because of recurring lightning.
+clim.tides||coastal||s||Nomeado por causa de um fenômeno de marés.|Named because of a tidal phenomenon.
+clim.flood||flood_prone|wet_ground*1.5|||Nomeado por causa de uma inundação histórica.|Named because of a historic flood.
+clim.avalanche|RSO|near_mountain,cold||||Nomeado por causa de uma avalanche.|Named because of an avalanche.
+clim.eruption||near_volcano||||Nomeado por causa de uma erupção vulcânica.|Named because of a volcanic eruption.
+clim.earthquake||seismic||||Nomeado por causa de um terremoto.|Named because of an earthquake.
+clim.ice_cover||freezing||||Nomeado por causa de uma região constantemente coberta por gelo.|Named because of a region permanently covered in ice.
+clim.light_phenomenon|||high_latitude*2|||Nomeado por causa de um fenômeno de luz natural.|Named because of a natural light phenomenon.
+clim.anomaly||||||Nomeado por causa de uma anomalia climática.|Named because of a climatic anomaly.
+clim.sky|||high_altitude*2,dry*1.5,high_latitude*1.5|||Nomeado por causa de um céu particularmente claro ou escuro.|Named because of a particularly clear or dark sky.
+clim.sudden_change||||||Nomeado por causa de uma mudança climática repentina.|Named because of a sudden change in climate.
+@fauna_flora | Fauna e flora | Fauna and flora | TRSO
+fauna.abundant||fauna_here||||Nomeado em referência a uma espécie animal abundante.|Named in reference to an abundant animal species.
+fauna.rare||fauna_here||||Nomeado em referência a um animal raro.|Named in reference to a rare animal.
+fauna.sacred||fauna_here||||Nomeado em referência a um animal considerado sagrado.|Named in reference to an animal considered sacred.
+fauna.dangerous||dangerous_fauna||||Nomeado em referência a uma criatura perigosa.|Named in reference to a dangerous creature.
+fauna.extinct||fauna_here||||Nomeado em referência a uma espécie extinta.|Named in reference to an extinct species.
+fauna.legendary||||||Nomeado em referência a um animal lendário.|Named in reference to a legendary animal.
+flora.tree||timber_rich||||Nomeado em referência a uma árvore característica.|Named in reference to a characteristic tree.
+flora.flower||vegetated||||Nomeado em referência a uma flor local.|Named in reference to a local flower.
+flora.medicinal||vegetated||||Nomeado em referência a uma planta medicinal.|Named in reference to a medicinal plant.
+flora.poisonous||vegetated||||Nomeado em referência a uma planta venenosa.|Named in reference to a poisonous plant.
+flora.fruit||fruitful||||Nomeado em referência a uma fruta nativa.|Named in reference to a native fruit.
+fauna.migratory||waters_nearby||s||Nomeado em referência a uma espécie migratória.|Named in reference to a migratory species.
+fauna.cave|RSO|near_cave||||Nomeado em referência a uma criatura que habita cavernas.|Named in reference to a creature that lives in caves.
+fauna.aquatic||waters_nearby||s||Nomeado em referência a uma criatura aquática.|Named in reference to an aquatic creature.
+fauna.plague|TRS|||||Nomeado em referência a uma praga que assolou a região.|Named in reference to a plague of pests that ravaged the region.
+fauna.domesticated||pastoral||||Nomeado em referência a uma espécie domesticada localmente.|Named in reference to a locally domesticated species.
+fauna.founding_creature|TRS|||||Nomeado em referência a uma criatura associada à fundação do lugar.|Named in reference to a creature associated with the founding of the place.
+flora.peculiar_forest||near_forest||||Nomeado em referência a uma floresta de vegetação peculiar.|Named in reference to a forest of peculiar vegetation.
+fauna.omen||fauna_here||||Nomeado em referência a uma espécie considerada presságio.|Named in reference to a species considered an omen.
+fauna.protector|TRS|||||Nomeado em referência a uma criatura que protege a região.|Named in reference to a creature that protects the region.
+@historical_event | Eventos históricos | Historical events | TRS
+hist.battle|TRSO|||||Nomeado em referência a uma batalha importante.|Named in reference to an important battle.
+hist.war||||||Nomeado em referência a uma guerra histórica.|Named in reference to a historic war.
+hist.victory||||||Nomeado em referência a uma vitória militar.|Named in reference to a military victory.
+hist.defeat||||||Nomeado em referência a uma derrota humilhante.|Named in reference to a humiliating defeat.
+hist.treaty|TRSO|||||Nomeado em referência a um tratado de paz.|Named in reference to a peace treaty.
+hist.revolution||||||Nomeado em referência a uma revolução.|Named in reference to a revolution.
+hist.rebellion||||||Nomeado em referência a uma rebelião.|Named in reference to a rebellion.
+hist.independence|TS|||||Nomeado em referência a uma independência.|Named in reference to an independence.
+hist.migration|TRSO|||||Nomeado em referência a uma grande migração.|Named in reference to a great migration.
+hist.discovery|TRSO|||||Nomeado em referência a uma descoberta importante.|Named in reference to an important discovery.
+hist.tragedy||||||Nomeado em referência a uma tragédia coletiva.|Named in reference to a collective tragedy.
+hist.epidemic||||||Nomeado em referência a uma epidemia.|Named in reference to an epidemic.
+hist.famine|||dry*1.5|||Nomeado em referência a uma grande fome.|Named in reference to a great famine.
+hist.fire||||||Nomeado em referência a um incêndio histórico.|Named in reference to a historic fire.
+hist.reconstruction|S|||||Nomeado em referência à reconstrução de um assentamento.|Named in reference to the rebuilding of a settlement.
+hist.foreign_arrival||coastal_or_border|coastal*1.5,border*1.3|s||Nomeado em referência à chegada de um povo estrangeiro.|Named in reference to the arrival of a foreign people.
+hist.expulsion||||||Nomeado em referência à expulsão de uma população.|Named in reference to the expulsion of a population.
+hist.failed_expedition|TRSO||coastal*1.3|s||Nomeado em referência a uma expedição fracassada.|Named in reference to a failed expedition.
+hist.popular_revolt||||||Nomeado em referência a uma revolta popular.|Named in reference to a popular uprising.
+hist.miraculous_event||||||Nomeado em referência a um acontecimento considerado milagroso.|Named in reference to an event considered miraculous.
+@religion | Religião e espiritualidade | Religion and spirituality | TRS
+rel.deity||||||Nomeado em homenagem a uma divindade.|Named in honor of a deity.
+rel.saint||||||Nomeado em homenagem a um santo ou equivalente religioso.|Named in honor of a saint or religious equivalent.
+rel.ancient_temple|RSO|||||Nomeado em referência a um templo antigo.|Named in reference to an ancient temple.
+rel.pilgrimage_site|RSO||high_altitude*1.5|||Nomeado em referência a um local de peregrinação.|Named in reference to a place of pilgrimage.
+rel.prophecy||||||Nomeado em referência a uma profecia.|Named in reference to a prophecy.
+rel.revelation||||||Nomeado em referência a uma revelação divina.|Named in reference to a divine revelation.
+rel.miracle||||||Nomeado em referência a um milagre.|Named in reference to a miracle.
+rel.apparition||||||Nomeado em referência a uma aparição sobrenatural.|Named in reference to a supernatural apparition.
+rel.ritual||||||Nomeado em referência a um ritual religioso.|Named in reference to a religious ritual.
+rel.relic||||||Nomeado em referência a uma relíquia sagrada.|Named in reference to a sacred relic.
+rel.sacrifice_site|RS|||||Nomeado em referência a um local de sacrifício.|Named in reference to a place of sacrifice.
+rel.sacred_cemetery|RS|||||Nomeado em referência a um antigo cemitério sagrado.|Named in reference to an ancient sacred cemetery.
+rel.order||||||Nomeado em referência a uma ordem religiosa.|Named in reference to a religious order.
+rel.symbol||||||Nomeado em referência a um símbolo religioso.|Named in reference to a religious symbol.
+rel.historic_pilgrimage|RSO||trade_road*1.5|||Nomeado em referência a uma peregrinação histórica.|Named in reference to a historic pilgrimage.
+rel.blessed_place|RS|||||Nomeado em referência a um local considerado abençoado.|Named in reference to a place considered blessed.
+rel.protector_entity||||||Nomeado em referência a uma entidade protetora.|Named in reference to a protective entity.
+rel.curse||||||Nomeado em referência a uma maldição religiosa.|Named in reference to a religious curse.
+rel.conversion_site|RS|||||Nomeado em referência a um lugar onde ocorreu uma conversão.|Named in reference to a place where a conversion happened.
+rel.sacred_date||||||Nomeado em referência a uma data sagrada.|Named in reference to a sacred date.
+@economy | Economia e recursos | Economy and resources | TRSO
+eco.mine|RSO|mining||||Nomeado em referência a uma mina importante.|Named in reference to an important mine.
+eco.ore|RSO|ore_rich||||Nomeado em referência a um minério abundante.|Named in reference to an abundant ore.
+eco.gem|RS|ore_rich,mountainous||||Nomeado em referência a uma pedra preciosa.|Named in reference to a precious stone.
+eco.agriculture|RS|fertile||||Nomeado em referência a uma atividade agrícola.|Named in reference to an agricultural activity.
+eco.crop|RS|fertile||||Nomeado em referência a uma cultura agrícola específica.|Named in reference to a specific crop.
+eco.livestock|RS|pastoral||||Nomeado em referência a uma criação animal característica.|Named in reference to a characteristic livestock.
+eco.fishing||fishing_waters||s||Nomeado em referência a uma atividade pesqueira.|Named in reference to a fishing activity.
+eco.trade_route||on_trade_route|trade_road*1.5|s||Nomeado em referência a uma rota comercial.|Named in reference to a trade route.
+eco.market|S|city_or_larger||||Nomeado em referência a um mercado famoso.|Named in reference to a famous market.
+eco.commercial_port|S|commercial_port||s||Nomeado em referência a um porto comercial.|Named in reference to a commercial port.
+eco.guild|S|city_or_larger||||Nomeado em referência a uma antiga guilda.|Named in reference to an old guild.
+eco.craft|RS|town_or_larger||||Nomeado em referência a uma produção artesanal.|Named in reference to a craft production.
+eco.export|TRS|has_economy||||Nomeado em referência a um produto de exportação.|Named in reference to an export product.
+eco.resource_discovery|RS|||||Nomeado em referência a uma descoberta de recursos naturais.|Named in reference to the discovery of natural resources.
+eco.old_coin|TRS|||||Nomeado em referência a uma antiga moeda.|Named in reference to an old coin.
+eco.vanished_activity|RS|||||Nomeado em referência a uma atividade econômica desaparecida.|Named in reference to a vanished economic activity.
+eco.treasure|RS|||||Nomeado em referência a um tesouro encontrado na região.|Named in reference to a treasure found in the region.
+eco.disputed_water|RSO|water_scarce||||Nomeado em referência a uma fonte de água disputada.|Named in reference to a disputed water source.
+eco.trade_road|SO|on_road||||Nomeado em referência a uma estrada comercial.|Named in reference to a commercial road.
+eco.royal_concession|TRS||city_or_larger*1.5|||Nomeado em referência a uma concessão real de exploração.|Named in reference to a royal concession to exploit the land.
+@culture | Cultura, costumes e sociedade | Culture, customs and society | TRS
+cult.tradition||||||Nomeado em referência a uma tradição local.|Named in reference to a local tradition.
+cult.festival||||||Nomeado em referência a uma festividade tradicional.|Named in reference to a traditional festival.
+cult.dance||||||Nomeado em referência a uma dança regional.|Named in reference to a regional dance.
+cult.music||||||Nomeado em referência a uma música ou instrumento típico.|Named in reference to a typical song or instrument.
+cult.dress||||||Nomeado em referência a uma vestimenta característica.|Named in reference to a characteristic garment.
+cult.marriage_custom||||||Nomeado em referência a um costume matrimonial.|Named in reference to a marriage custom.
+cult.ancient_language||||||Nomeado em referência a uma antiga língua.|Named in reference to an ancient language.
+cult.foreign_word||||||Nomeado em referência a uma palavra de origem estrangeira.|Named in reference to a word of foreign origin.
+cult.traditional_trade||||||Nomeado em referência a uma profissão tradicional.|Named in reference to a traditional profession.
+cult.influential_family||||||Nomeado em referência a uma família particularmente influente.|Named in reference to a particularly influential family.
+cult.founding_clan|TS|||||Nomeado em referência a um clã fundador.|Named in reference to a founding clan.
+cult.original_community|RS|||||Nomeado em referência a uma comunidade que habitava o local.|Named in reference to a community that lived there.
+cult.hospitality||||||Nomeado em referência a um costume de hospitalidade.|Named in reference to a custom of hospitality.
+cult.population_trait||||||Nomeado em referência a uma característica física da população.|Named in reference to a physical trait of the population.
+cult.old_social_division||||||Nomeado em referência a uma antiga divisão social.|Named in reference to an old social division.
+cult.founding_ceremony||||||Nomeado em referência a uma cerimônia de fundação.|Named in reference to a founding ceremony.
+cult.neighbors_nickname||border_or_neighbor|border*2|||Nomeado em referência a um apelido dado pelos vizinhos.|Named in reference to a nickname given by the neighbors.
+cult.rivalry||border_or_neighbor||||Nomeado em referência a uma rivalidade cultural.|Named in reference to a cultural rivalry.
+cult.popular_legend||||||Nomeado em referência a uma lenda popular.|Named in reference to a popular legend.
+cult.regional_expression||||||Nomeado em referência a uma expressão regional.|Named in reference to a regional expression.
+@architecture | Arquitetura e construções | Architecture and buildings | RSO
+arch.fortress||||||Nomeado em referência a uma fortaleza.|Named in reference to a fortress.
+arch.wall|S|town_or_larger||||Nomeado em referência a uma muralha.|Named in reference to a wall.
+arch.bridge||has_bridge||||Nomeado em referência a uma ponte.|Named in reference to a bridge.
+arch.tower||||||Nomeado em referência a uma torre.|Named in reference to a tower.
+arch.castle|TRS|||||Nomeado em referência a um castelo.|Named in reference to a castle.
+arch.lighthouse||coastal||s||Nomeado em referência a um farol.|Named in reference to a lighthouse.
+arch.monument||||||Nomeado em referência a um monumento.|Named in reference to a monument.
+arch.aqueduct|S|city_or_larger||||Nomeado em referência a um aqueduto.|Named in reference to an aqueduct.
+arch.monumental_temple|RS|||||Nomeado em referência a um templo monumental.|Named in reference to a monumental temple.
+arch.ancient_ruin||||||Nomeado em referência a uma ruína antiga.|Named in reference to an ancient ruin.
+arch.underground|RS|||||Nomeado em referência a uma construção subterrânea.|Named in reference to an underground construction.
+arch.palace|TS|palace_site||||Nomeado em referência a um palácio.|Named in reference to a palace.
+arch.old_gate|SO|town_or_larger||||Nomeado em referência a um antigo portão.|Named in reference to an old gate.
+arch.paved_road|SO|on_trade_route||||Nomeado em referência a uma estrada pavimentada.|Named in reference to a paved road.
+arch.impossible_building|RS|||||Nomeado em referência a um edifício considerado impossível de construir.|Named in reference to a building considered impossible to build.
+arch.destroyed_building||||||Nomeado em referência a uma construção destruída.|Named in reference to a destroyed construction.
+arch.unfinished_work||||||Nomeado em referência a uma obra inacabada.|Named in reference to an unfinished work.
+arch.funerary_monument|RS|||||Nomeado em referência a um monumento funerário.|Named in reference to a funerary monument.
+arch.irrigation|RS|irrigable||||Nomeado em referência a um sistema de irrigação.|Named in reference to an irrigation system.
+arch.unknown_origin||||||Nomeado em referência a uma construção de origem desconhecida.|Named in reference to a construction of unknown origin.
+@conflict | Conflitos e relações externas | Conflicts and external relations | TRS
+conf.old_enemy||||||Nomeado em referência a um antigo inimigo.|Named in reference to a former enemy.
+conf.foreign_power|TRSO|coastal_or_border||||Nomeado em referência a uma potência estrangeira.|Named in reference to a foreign power.
+conf.disputed_border|RSO|border||||Nomeado em referência a uma fronteira disputada.|Named in reference to a disputed border.
+conf.occupation||||||Nomeado em referência a uma ocupação estrangeira.|Named in reference to a foreign occupation.
+conf.diplomatic_victory|TS|||||Nomeado em referência a uma vitória diplomática.|Named in reference to a diplomatic victory.
+conf.alliance||has_neighbor_territory||||Nomeado em referência a uma aliança histórica.|Named in reference to a historic alliance.
+conf.expelled_people||||||Nomeado em referência a um povo expulso.|Named in reference to an expelled people.
+conf.old_colony||coastal_or_island||s||Nomeado em referência a uma antiga colônia.|Named in reference to a former colony.
+conf.independence_war|TS|||||Nomeado em referência a uma guerra de independência.|Named in reference to a war of independence.
+conf.betrayal||||||Nomeado em referência a uma traição histórica.|Named in reference to a historic betrayal.
+conf.surrender||||||Nomeado em referência a uma rendição.|Named in reference to a surrender.
+conf.siege|S|town_or_larger||||Nomeado em referência a um cerco prolongado.|Named in reference to a prolonged siege.
+conf.outpost|RSO|border||||Nomeado em referência a um posto avançado militar.|Named in reference to a military outpost.
+conf.neutral_zone|RSO|border||||Nomeado em referência a uma zona neutra.|Named in reference to a neutral zone.
+conf.succession|TS|||||Nomeado em referência a uma disputa sucessória.|Named in reference to a succession dispute.
+conf.conquered_territory|TR|has_neighbor_territory||||Nomeado em referência a um antigo território conquistado.|Named in reference to a formerly conquered territory.
+conf.natural_border|TRSO|natural_border||||Nomeado em referência a uma fronteira natural.|Named in reference to a natural border.
+conf.agreement||||||Nomeado em referência a um acordo entre povos.|Named in reference to an agreement between peoples.
+conf.failed_invasion||||||Nomeado em referência a uma invasão frustrada.|Named in reference to a thwarted invasion.
+conf.unresolved||||||Nomeado em referência a um conflito ainda não resolvido.|Named in reference to a conflict that is still unresolved.
+@supernatural | Magia e fenômenos sobrenaturais | Magic and supernatural phenomena | TRSO
+magic.energy||||||Nomeado em referência a uma concentração de energia mágica.|Named in reference to a concentration of magical energy.
+magic.portal||||||Nomeado em referência a um portal dimensional.|Named in reference to a dimensional portal.
+magic.time_anomaly||||||Nomeado em referência a uma anomalia temporal.|Named in reference to a temporal anomaly.
+magic.creature||||||Nomeado em referência a uma criatura sobrenatural.|Named in reference to a supernatural creature.
+magic.artifact||||||Nomeado em referência a um artefato mágico.|Named in reference to a magical artifact.
+magic.school|RS|||||Nomeado em referência a uma escola de magia.|Named in reference to a school of magic.
+magic.arcane_catastrophe||||||Nomeado em referência a uma catástrofe arcana.|Named in reference to an arcane catastrophe.
+magic.dead_zone|RS|||||Nomeado em referência a uma região onde a magia não funciona.|Named in reference to a region where magic does not work.
+magic.unstable_zone|RS|||||Nomeado em referência a uma região onde a magia é instável.|Named in reference to a region where magic is unstable.
+magic.pact||||||Nomeado em referência a um antigo pacto sobrenatural.|Named in reference to an ancient supernatural pact.
+magic.dead_apparition||||||Nomeado em referência a uma aparição de mortos.|Named in reference to an apparition of the dead.
+magic.imprisoned_entity||||||Nomeado em referência a uma entidade aprisionada.|Named in reference to an imprisoned entity.
+magic.enchanted_forest||near_forest||||Nomeado em referência a uma floresta encantada.|Named in reference to an enchanted forest.
+magic.fountain_of_youth||fresh_water_source||||Nomeado em referência a uma fonte de juventude.|Named in reference to a fountain of youth.
+magic.astral_phenomenon||||||Nomeado em referência a um fenômeno astral.|Named in reference to an astral phenomenon.
+magic.fallen_star||||||Nomeado em referência a uma estrela caída.|Named in reference to a fallen star.
+magic.meteor_shower||||||Nomeado em referência a uma chuva de meteoros.|Named in reference to a meteor shower.
+magic.ancient_curse||||||Nomeado em referência a uma maldição antiga.|Named in reference to an ancient curse.
+magic.creature_birthplace|RS|||||Nomeado em referência a um local de nascimento de criaturas mágicas.|Named in reference to a birthplace of magical creatures.
+magic.plane_passage|RS|hidden_passage||||Nomeado em referência a uma passagem para outro plano.|Named in reference to a passage to another plane.
+@orientation | Orientação, localização e navegação | Orientation, location and navigation | TRSO
+ori.relative_position|TRS|has_neighbor_territory||||Nomeado em referência à posição em relação a outro território.|Named in reference to its position relative to another territory.
+ori.route_direction|O|route_heading||s||Nomeado em referência à direção de uma rota.|Named in reference to the direction of a route.
+ori.capital_distance|S|capital_elsewhere||||Nomeado em referência à distância de uma capital.|Named in reference to the distance from a capital.
+ori.crossroads|SO|route_junction||||Nomeado em referência a um ponto de encontro de estradas.|Named in reference to a meeting point of roads.
+ori.pilgrimage_route|SO|on_road||||Nomeado em referência a uma antiga rota de peregrinação.|Named in reference to an ancient pilgrimage route.
+ori.navigation_marker|RSO|coastal||s||Nomeado em referência a um marco de navegação.|Named in reference to a navigation landmark.
+ori.coordinate|TRS|||||Nomeado em referência a uma coordenada geográfica.|Named in reference to a geographic coordinate.
+ori.biome_border||biome_border||||Nomeado em referência a uma fronteira entre biomas.|Named in reference to a border between biomes.
+ori.mountain_pass||near_pass||||Nomeado em referência a uma passagem entre montanhas.|Named in reference to a mountain pass.
+ori.river_crossing||near_crossing||||Nomeado em referência a um ponto de travessia de rio.|Named in reference to a river crossing.
+ori.viewpoint|RSO|viewpoint||||Nomeado em referência a um ponto de observação.|Named in reference to a lookout point.
+ori.world_center|TR|central||||Nomeado em referência a uma região considerada o centro do mundo conhecido.|Named in reference to a region considered the center of the known world.
+ori.old_boundary|TRS|border_or_neighbor||||Nomeado em referência a um antigo limite territorial.|Named in reference to an old territorial boundary.
+ori.migration_route|RSO|||||Nomeado em referência a uma rota migratória.|Named in reference to a migration route.
+ori.between_features||between_features||||Nomeado em referência a uma região situada entre dois grandes acidentes geográficos.|Named in reference to a place between two major geographic features.
+@sensory | Características visuais e sensoriais | Visual and sensory characteristics | TRSO
+sens.landscape_color||has_biome||||Nomeado em referência à cor predominante da paisagem.|Named in reference to the predominant color of the landscape.
+sens.soil_color||vegetated||||Nomeado em referência à cor do solo.|Named in reference to the color of the soil.
+sens.water_color||near_water||||Nomeado em referência à cor de um rio ou lago.|Named in reference to the color of a river or lake.
+sens.mineral_shine||ore_rich||||Nomeado em referência ao brilho de uma formação mineral.|Named in reference to the shine of a mineral formation.
+sens.odor||odor_source||||Nomeado em referência a um odor característico.|Named in reference to a characteristic smell.
+sens.sound||sound_source||s||Nomeado em referência a um som natural recorrente.|Named in reference to a recurring natural sound.
+sens.echo||echo_site||||Nomeado em referência a um eco peculiar.|Named in reference to a peculiar echo.
+sens.vegetation_look||vegetated||||Nomeado em referência à aparência da vegetação.|Named in reference to the look of the vegetation.
+sens.buildings_look|TS|||||Nomeado em referência à aparência das construções.|Named in reference to the look of the buildings.
+sens.far_view||far_view||||Nomeado em referência a uma paisagem visível à distância.|Named in reference to a landscape visible from afar.
+sens.horizon||horizon_shape|flat*1.3|s||Nomeado em referência à forma do horizonte.|Named in reference to the shape of the horizon.
+sens.luminosity|||high_latitude*1.5,snowy*1.5,desert*1.5|||Nomeado em referência à luminosidade incomum da região.|Named in reference to the unusual luminosity of the region.
+sens.sky_season||||s||Nomeado em referência à cor do céu em determinada estação.|Named in reference to the color of the sky in a certain season.
+sens.water_trait||near_water||||Nomeado em referência a uma característica da água local.|Named in reference to a trait of the local water.
+sens.optical_phenomenon|||cold*1.3,desert*1.5,coastal*1.3|s||Nomeado em referência a um fenômeno óptico natural.|Named in reference to a natural optical phenomenon.
+@linguistic | Origem linguística e transformações do nome | Linguistic origin and transformations of the name | TRS
+ling.extinct_language||||||Nomeado usando uma palavra de uma língua extinta.|Named using a word from an extinct language.
+ling.foreign_word|||coastal*1.3,border*1.3,trade_road*1.3|||Nomeado usando uma palavra de um povo estrangeiro.|Named using a word from a foreign people.
+ling.translation||||||Nomeado por tradução de um nome antigo.|Named by translation of an old name.
+ling.phonetic_corruption||||||Nomeado por corrupção fonética de uma palavra original.|Named by phonetic corruption of an original word.
+ling.abbreviation|RS|||||Nomeado por uma abreviação de um nome maior.|Named by shortening a longer name.
+ling.two_names_combined||||||Nomeado por uma combinação de dois nomes antigos.|Named by combining two old names.
+ling.explorers_misreading|RSO||coastal*1.3|s||Nomeado por uma interpretação equivocada de exploradores.|Named through a misunderstanding by explorers.
+ling.popular_expression||||||Nomeado por uma expressão popular que se tornou oficial.|Named by a popular expression that became official.
+ling.mistranslation||||||Nomeado por uma tradução incorreta de um documento antigo.|Named by an incorrect translation of an old document.
+ling.lost_meaning||||||Nomeado por uma palavra que perdeu seu significado original.|Named by a word that lost its original meaning.
+ling.language_change|TRS||has_neighbor_territory*1.3|||Nomeado por uma mudança de idioma após uma conquista.|Named by a change of language after a conquest.
+ling.foreign_adaptation||||||Nomeado por uma adaptação de um nome estrangeiro.|Named by adaptation of a foreign name.
+ling.merchant_word|RSO||trade_road*1.5,coastal*1.3|s||Nomeado por uma palavra inventada por comerciantes.|Named by a word coined by merchants.
+ling.military_designation|RSO||border*2|||Nomeado por uma designação militar que se tornou permanente.|Named by a military designation that became permanent.
+ling.old_administrative|RS|||||Nomeado por uma antiga denominação administrativa.|Named by an old administrative designation.
+@chance | Acaso, mistério e circunstâncias peculiares | Chance, mystery and peculiar circumstances | TRSO
+chance.cartographic_error||||s||Nomeado por causa de um erro cartográfico.|Named because of a cartographic error.
+chance.explorers_confusion||||s||Nomeado por causa de uma confusão entre exploradores.|Named because of a confusion among explorers.
+chance.joke||||||Nomeado por causa de uma brincadeira que se tornou popular.|Named because of a joke that became popular.
+chance.bet||||||Nomeado por causa de uma aposta histórica.|Named because of a historic bet.
+chance.founding_promise|TRS|||||Nomeado por causa de uma promessa feita durante sua fundação.|Named because of a promise made at its founding.
+chance.fulfilled_prediction||||||Nomeado por causa de uma previsão que se realizou.|Named because of a prediction that came true.
+chance.found_object||||||Nomeado por causa de um objeto encontrado no local.|Named because of an object found on the spot.
+chance.mysterious_message||||||Nomeado por causa de uma mensagem misteriosa.|Named because of a mysterious message.
+chance.accidental_discovery||||||Nomeado por causa de uma descoberta acidental.|Named because of an accidental discovery.
+chance.coincidence||||||Nomeado por causa de uma coincidência histórica.|Named because of a historical coincidence.
+chance.provisional_name||||||Nomeado por causa de um nome provisório que nunca foi substituído.|Named because of a provisional name that was never replaced.
+chance.arbitrary_decision||||||Nomeado por causa de uma decisão administrativa arbitrária.|Named because of an arbitrary administrative decision.
+chance.name_dispute||||||Nomeado por causa de uma disputa sobre o nome original.|Named because of a dispute over the original name.
+chance.forgotten_origin||||||Nomeado por causa de uma história cuja origem foi esquecida.|Named because of a story whose origin has been forgotten.
+chance.unexplained_event||||||Nomeado por causa de um acontecimento que ninguém consegue explicar.|Named because of an event that nobody can explain.

@@ -1,0 +1,28 @@
+# Physical niche of each biome (spec 9.3). Balancing starting points, not definitive facts.
+# Suitability = product of per-axis memberships; categorical axes (relief, flags, rain_regime, max_slope) are hard.
+softness: 0.25
+min_suitability: 0.15
+relief_classes: { lowland: [-10, 200], hills: [200, 600], highland: [600, 1200], mountain: [1200, 2500], high_mountain: [2500, 9000] }
+niches:
+  tropical_rainforest:      { temp: [22, 30],  precip: [2000, 5000], dry_months: [0, 2], relief: [lowland, hills] }
+  tropical_seasonal_forest: { temp: [21, 30],  precip: [1200, 2200], dry_months: [3, 5], relief: [lowland, hills] }
+  temperate_forest:         { temp: [6, 18],   precip: [700, 2000],  dry_months: [0, 3], relief: [lowland, hills, highland] }
+  boreal_forest:            { temp: [-6, 4],   precip: [300, 900],   dry_months: [0, 2], relief: [lowland, hills, highland] }
+  mangrove:                 { temp: [20, 30],  precip: [1500, 4000], relief: [lowland], wetness: [0.7, 1], coast_km: [0, 15] }
+  swamp:                    { temp: [2, 28],   precip: [900, 3000],  relief: [lowland], wetness: [0.8, 1] }
+  peatland:                 { temp: [-4, 8],   precip: [500, 1500],  relief: [lowland, hills], wetness: [0.75, 1] }
+  grassland:                { temp: [4, 20],   precip: [400, 900],   dry_months: [1, 4], relief: [lowland, hills] }
+  savanna:                  { temp: [20, 30],  precip: [600, 1500],  dry_months: [4, 7], relief: [lowland, hills] }
+  steppe:                   { temp: [0, 15],   precip: [250, 500],   dry_months: [3, 6], relief: [lowland, hills, highland] }
+  cerrado:                  { temp: [20, 28],  precip: [900, 1600],  dry_months: [4, 6], relief: [lowland, hills, highland] }
+  mediterranean_scrub:      { temp: [12, 20],  precip: [400, 900],   dry_months: [3, 5], rain_regime: winter_wet, relief: [lowland, hills] }
+  sandy_desert:             { temp: [15, 32],  precip: [0, 150],     relief: [lowland, hills] }
+  rocky_desert:             { temp: [10, 30],  precip: [0, 250],     relief: [hills, highland] }
+  salt_desert:              { temp: [10, 30],  precip: [0, 150],     relief: [lowland], endorheic: true }
+  cold_desert:              { temp: [-8, 8],   precip: [0, 250],     relief: [lowland, hills, highland] }
+  arctic_tundra:            { temp: [-18, -2], precip: [100, 600],   relief: [lowland, hills] }
+  alpine_tundra:            { temp: [-12, 2],  precip: [300, 2000],  relief: [highland, mountain] }
+  polar_ice_cap:            { temp: [-60, -12], precip: [0, 600] }
+  mountain:                 { temp: [-15, 15], precip: [400, 3000],  relief: [mountain, high_mountain] }
+  highland_plateau:         { temp: [0, 18],   precip: [150, 700],   relief: [highland], max_slope: 0.2 }
+  volcanic_region:          { relief: [hills, highland, mountain], volcanic: true }

@@ -1,0 +1,483 @@
+Recursos e particularidades
+
+1. Recursos naturais e matérias-primas: existência, disponibilidade e propriedades de recursos extraídos diretamente da natureza.
+
+É o único produtor conhecido de determinado material.
+Possui depósitos de um minério extremamente raro.
+Possui jazidas de pedras ou rochas ornamentais raras.
+Possui fontes naturais de minerais utilizados na fabricação de armas e ferramentas.
+Abriga grandes depósitos de combustíveis naturais.
+Possui um recurso natural que se regenera muito lentamente.
+Seus rios carregam sedimentos ricos em metais preciosos.
+Abriga uma espécie de fungo utilizada na produção de substâncias raras.
+Possui grandes depósitos de sal mineral.
+Possui reservas de argila com propriedades excepcionais.
+É uma importante fonte de minerais utilizados na fabricação de fertilizantes.
+Possui depósitos naturais de substâncias impermeabilizantes.
+Abriga grandes reservas de madeira particularmente resistente.
+Possui árvores que produzem uma resina de elevado valor comercial.
+Possui depósitos de minerais utilizados na fabricação de vidro.
+Abriga areias ricas em minerais de valor comercial.
+Seus depósitos minerais apresentam uma concentração excepcional de determinado metal.
+É conhecido pela produção de pigmentos naturais de elevado valor comercial.
+Possui depósitos de materiais utilizados na fabricação de cerâmicas resistentes.
+Abriga uma região rica em fósseis de valor científico ou comercial.
+Possui depósitos de âmbar ou outras resinas fossilizadas.
+Seus recursos minerais são encontrados em concentrações excepcionalmente acessíveis.
+Possui florestas cuja madeira é particularmente adequada à construção naval.
+Abriga bancos naturais de pérolas ou outras formações de valor comercial.
+Possui recifes ricos em corais utilizados na produção de ornamentos.
+Seus litorais possuem extensos depósitos de algas utilizadas na alimentação e na produção de mercadorias.
+Possui depósitos de matéria orgânica utilizados como fertilizante.
+Possui uma reserva natural de gelo utilizada como fonte de água potável.
+Abriga uma região rica em materiais abrasivos utilizados no processamento de outros materiais.
+Possui um recurso natural particularmente leve e resistente.
+Uma matéria-prima encontrada em seu território é indispensável para determinada atividade econômica.
+Possui um recurso natural cuja qualidade supera significativamente a de materiais semelhantes encontrados em outros lugares.
+A exploração de determinado recurso exige conhecimentos ou técnicas que poucos povos dominam.
+
+2. Fauna e flora: características biológicas, distribuição, comportamento e particularidades de espécies.
+
+Abriga uma espécie animal extremamente rara.
+É o único local conhecido onde determinada espécie animal pode ser encontrada.
+Abriga uma espécie vegetal que floresce apenas em intervalos muito longos.
+Existe uma espécie de árvore que produz frutos durante todo o ano.
+Abriga animais utilizados exclusivamente como montarias.
+Possui uma população de animais domesticáveis desconhecida em outros lugares.
+É um importante local de reprodução de espécies migratórias.
+Possui uma espécie vegetal que cresce exclusivamente em determinado tipo de ambiente.
+Uma espécie animal local possui resistência natural a determinadas doenças.
+Abriga animais cuja pele, pelagem, penas ou escamas possuem elevado valor comercial.
+Abriga animais que produzem leite, ovos ou outros alimentos de grande valor.
+Possui uma espécie animal utilizada na produção de fibras, tecidos ou materiais resistentes.
+Abriga insetos responsáveis pela polinização de importantes espécies vegetais.
+Possui uma espécie de abelha que produz um mel particularmente raro ou valioso.
+Seus animais possuem características que os tornam especialmente fáceis de domesticar.
+Abriga uma espécie animal conhecida por sua inteligência ou capacidade de aprendizado.
+Possui animais capazes de transportar cargas excepcionalmente pesadas.
+Abriga espécies animais utilizadas na caça de outras criaturas consideradas pragas.
+Possui uma espécie animal cuja presença ajuda a controlar populações de insetos nocivos.
+Abriga uma espécie vegetal capaz de crescer em solos extremamente pobres.
+Possui uma vegetação que se recupera rapidamente após incêndios ou outros danos.
+Abriga árvores que podem viver por períodos excepcionalmente longos.
+Possui uma espécie vegetal que produz frutos, sementes ou raízes de elevado valor nutritivo.
+Abriga plantas utilizadas na fabricação de tinturas, perfumes ou cosméticos.
+Possui uma espécie vegetal cujas fibras são particularmente resistentes.
+Abriga plantas utilizadas na produção de venenos ou substâncias tóxicas.
+Possui uma espécie vegetal conhecida por suas propriedades medicinais.
+Abriga uma vegetação que fornece alimento durante períodos de escassez.
+Possui florestas com árvores de formatos ou dimensões incomuns.
+Abriga uma espécie vegetal que cresce exclusivamente em determinada altitude ou condição climática.
+Possui uma espécie animal adaptada a ambientes extremos.
+Abriga animais que conseguem permanecer longos períodos sem água ou alimento.
+É um importante refúgio para espécies ameaçadas ou em declínio.
+Possui uma concentração excepcional de espécies animais em determinada região.
+Abriga uma floresta com uma diversidade de espécies vegetais incomum.
+Seus campos naturais sustentam grandes populações de animais herbívoros.
+Possui uma espécie animal cuja migração ocorre em grandes concentrações.
+Abriga espécies animais que realizam deslocamentos sazonais previsíveis.
+Possui uma espécie animal conhecida por sua longevidade excepcional.
+Abriga animais cuja carne ou outros produtos são considerados iguarias em regiões distantes.
+Possui uma espécie vegetal cuja madeira apresenta propriedades particularmente desejáveis.
+Abriga uma espécie de árvore cuja seiva possui elevado valor comercial.
+Possui uma espécie vegetal capaz de sobreviver a longos períodos de seca.
+Abriga uma espécie animal particularmente resistente ao frio ou ao calor.
+Possui uma espécie animal que consegue se camuflar excepcionalmente bem em seu ambiente.
+Abriga animais utilizados tradicionalmente como guardiões ou auxiliares de caça.
+Possui uma espécie vegetal que se reproduz ou se espalha com velocidade incomum.
+Abriga uma espécie animal que desempenha papel essencial no equilíbrio ambiental da região.
+Possui uma fauna ou flora tão singular que atrai estudiosos, colecionadores e comerciantes de terras distantes.
+
+3. Geografia e localização: relevo, posição territorial, fronteiras, passagens e conectividade natural.
+
+Possui um porto naturalmente protegido.
+Detém uma rota comercial indispensável.
+Possui uma passagem natural de importância estratégica.
+Está localizado no cruzamento de importantes rotas terrestres.
+É o único território habitável entre duas grandes regiões.
+Possui uma cadeia de montanhas que dificulta invasões.
+Possui uma extensa rede de cavernas.
+Possui acesso exclusivo a um mar interior.
+Abriga uma ilha que serve como ponto de parada para embarcações.
+Possui um vale protegido de fenômenos climáticos extremos.
+É o único local onde determinado rio pode ser atravessado com segurança.
+Possui uma formação geográfica que permite observar grandes extensões do território.
+Está situado em uma posição que conecta importantes regiões comerciais.
+Possui uma extensa faixa costeira com diversos pontos de ancoragem.
+Possui uma península que permite controlar o acesso a uma região costeira.
+Está localizado próximo à confluência de importantes rios.
+Possui uma rede de rios navegáveis que conecta diferentes regiões.
+É atravessado por um rio que constitui uma importante via de transporte.
+Possui uma planície que facilita o deslocamento de pessoas e mercadorias.
+Abriga um planalto que oferece vantagens defensivas e de observação.
+Possui uma região de terras férteis cercada por terrenos pouco habitáveis.
+Está localizado em uma região onde diferentes tipos de terreno se encontram.
+Possui uma fronteira natural que dificulta a circulação entre territórios.
+Possui uma passagem entre montanhas que permanece acessível durante todo o ano.
+Abriga um estreito que controla a circulação entre duas grandes massas de água.
+Está localizado próximo a uma importante rota marítima.
+Possui uma ilha que permite controlar a circulação de embarcações na região.
+É o único território com acesso direto a determinada região costeira.
+Possui uma extensa rede de caminhos naturais utilizados há gerações.
+Abriga um corredor natural que permite atravessar uma região de difícil acesso.
+Está localizado em uma posição privilegiada entre diferentes centros populacionais.
+Possui uma localização que permite controlar o acesso a um território vizinho.
+Abriga um lago que funciona como importante ponto de conexão entre diferentes regiões.
+Está localizado próximo a uma importante nascente ou cabeceira de rios.
+Possui um território dividido por uma formação geográfica que dificulta sua integração.
+Abriga uma região elevada que permite controlar visualmente os territórios ao redor.
+Possui uma localização que facilita o acesso a diferentes ambientes naturais e seus recursos.
+Está situado em uma região que serve como passagem obrigatória para espécies migratórias.
+Possui uma fronteira terrestre relativamente fácil de atravessar, tornando-o vulnerável a incursões.
+É o único território que permite uma ligação terrestre entre duas regiões isoladas.
+Possui uma formação natural que protege seu litoral contra ventos e ondas fortes.
+Abriga uma região onde diferentes rotas comerciais terrestres e fluviais se encontram.
+Possui uma localização que permite alcançar o interior do continente por vias navegáveis.
+Está situado em uma região que oferece acesso privilegiado a diferentes mares ou bacias hidrográficas.
+Possui uma cadeia de ilhas que facilita a navegação e a circulação regional.
+Abriga uma região de difícil acesso que serve como refúgio natural.
+
+4. Água e recursos hídricos: disponibilidade, características e distribuição de águas.
+
+Possui uma fonte de água considerada medicinal.
+Está situado sobre uma importante nascente de água.
+Seus rios nunca secam, mesmo durante longas estiagens.
+Possui águas naturalmente aquecidas por atividade subterrânea.
+Seus poços fornecem água potável mesmo em regiões áridas.
+Existe uma nascente cuja água é considerada sagrada.
+Possui um reservatório natural capaz de abastecer diversas cidades.
+Abriga um lago onde nenhuma criatura parece viver.
+Possui um lago com uma coloração incomum.
+Existe uma corrente subterrânea que conecta regiões distantes.
+
+*Possui uma extensa rede de rios e riachos que atravessa seu território.
+
+Abriga um rio particularmente largo ou profundo.
+Seus rios apresentam correntes favoráveis à navegação.
+Possui quedas-d'água que constituem importantes barreiras naturais.
+
+*Abriga lagos de grande profundidade.
+
+*Possui um conjunto de lagos interligados por cursos d'água.
+
+Seus rios apresentam variações sazonais que favorecem a fertilização das terras próximas.
+Possui extensas áreas alagadas que sustentam uma grande diversidade de vida.
+
+Abriga pântanos ricos em recursos naturais.
+Possui grandes reservas subterrâneas de água potável.
+
+*Possui fontes de água distribuídas de maneira excepcionalmente abundante pelo território.
+
+Abriga uma nascente cuja vazão é muito superior à de outras fontes da região.
+Possui águas naturalmente ricas em sais minerais.
+Seus rios carregam sedimentos que tornam suas margens excepcionalmente férteis.
+Possui um lago que nunca congela, mesmo durante invernos rigorosos.
+Abriga um lago que permanece parcialmente congelado durante todo o ano.
+Possui rios que mudam significativamente de curso ao longo das estações.
+Possui uma região costeira com águas excepcionalmente tranquilas.
+Abriga recifes ou bancos naturais que protegem seu litoral contra ondas fortes.
+Possui uma extensa região de manguezais.
+
+*Seus rios formam um delta de grandes dimensões.
+
+Abriga uma região onde as marés avançam profundamente pelo território.
+Possui correntes marítimas que favorecem a navegação ou a pesca.
+Seus lagos e rios são excepcionalmente ricos em peixes.
+Abriga importantes áreas de reprodução de espécies aquáticas.
+
+*Possui uma bacia hidrográfica que abastece diversos territórios.
+
+*Abriga um rio que constitui a única fonte permanente de água de uma região extensa.
+
+*Possui um sistema natural de canais que conecta diferentes áreas do território.
+
+Seus rios apresentam profundidade suficiente para permitir a circulação de grandes embarcações.
+Abriga uma região onde águas doces e salgadas se encontram.
+Possui uma fonte de água cuja localização é desconhecida por povos estrangeiros.
+Possui uma região onde a água potável é extremamente escassa, apesar da abundância de outros recursos hídricos.
+
+5. Agricultura e produção: cultivo, criação, produtividade e processamento de alimentos e produtos agropecuários.
+
+É capaz de produzir alimentos durante todas as estações.
+Possui uma variedade de grão que não cresce em outros lugares.
+Suas plantações resistem a uma praga ou doença comum.
+É o principal fornecedor de determinado alimento na região.
+Seus agricultores desenvolveram técnicas de cultivo exclusivas.
+Produz uma bebida conhecida e apreciada em territórios distantes.
+Seus solos permitem colheitas excepcionalmente abundantes.
+É o único território capaz de produzir determinada especiaria.
+Seus campos permitem o cultivo de diversas espécies agrícolas.
+Possui terras excepcionalmente férteis mesmo em regiões de clima desfavorável.
+Seus agricultores conseguem cultivar alimentos em terrenos considerados improdutivos em outros lugares.
+Possui técnicas de cultivo que permitem aproveitar terrenos montanhosos ou inclinados.
+É conhecido pela produção de frutas de qualidade excepcional.
+Produz uma variedade de vegetais particularmente resistente ou nutritiva.
+Possui plantações que exigem pouca água para produzir boas colheitas.
+Seus cultivos são capazes de suportar variações climáticas extremas.
+Seus agricultores conseguem realizar diversas colheitas ao longo do ano.
+Possui extensas plantações de árvores produtoras de frutos ou outros produtos comerciais.
+É conhecido pela produção de óleos vegetais de elevado valor comercial.
+Produz fibras vegetais utilizadas na fabricação de tecidos e outros materiais.
+Possui uma produção expressiva de plantas utilizadas na fabricação de medicamentos.
+É conhecido pela produção de ervas aromáticas e temperos.
+Seus produtos agrícolas possuem características que os tornam facilmente reconhecíveis.
+Possui uma variedade de alimento que pode ser armazenada por períodos excepcionalmente longos.
+Seus agricultores desenvolveram métodos eficientes de conservação de sementes.
+Possui uma tradição de seleção e melhoramento de espécies cultivadas.
+É capaz de produzir alimentos em solos pouco profundos ou pedregosos.
+Possui extensas áreas de pastagem que sustentam grandes rebanhos.
+É um importante centro de criação de animais domesticados.
+Seus rebanhos produzem lã, couro ou outros materiais de qualidade excepcional.
+Possui animais de criação conhecidos pela qualidade de sua carne.
+É conhecido pela produção de laticínios apreciados em regiões distantes.
+Seus criadores desenvolveram variedades de animais particularmente resistentes.
+Possui uma produção de ovos excepcionalmente abundante.
+É um importante fornecedor regional de animais de tração e carga.
+Seus agricultores e criadores desenvolveram técnicas eficientes de aproveitamento de resíduos orgânicos.
+Possui sistemas de irrigação que permitem cultivar terras naturalmente áridas.
+Seus campos são fertilizados naturalmente por fenômenos geográficos ou climáticos.
+Possui técnicas de armazenamento que permitem conservar grandes quantidades de alimentos.
+Seus habitantes desenvolveram métodos de processamento que aumentam significativamente a durabilidade dos alimentos.
+É conhecido pela produção de alimentos fermentados ou conservados.
+Possui uma indústria artesanal baseada no processamento de produtos agrícolas.
+Seus produtos são procurados por sua qualidade, sabor ou características particulares.
+É o principal fornecedor de alimentos de uma grande cidade ou região.
+Sua produção agrícola depende de uma única cultura de grande valor comercial.
+Possui uma produção tão abundante que frequentemente gera excedentes destinados à exportação.
+Sua produção é limitada por condições climáticas, mas possui elevado valor comercial.
+Possui terras produtivas concentradas em uma pequena parcela de seu território.
+
+6. Tecnologia e conhecimento: técnicas, invenções, métodos e conhecimentos especializados.
+
+Possui uma tecnologia ou conhecimento exclusivo.
+Seus habitantes dominam uma técnica de construção desconhecida em outros territórios.
+Abriga uma instituição que preserva conhecimentos antigos.
+Seus artesãos dominam uma técnica de fabricação praticamente impossível de reproduzir.
+Abriga uma biblioteca com obras que não existem em nenhum outro lugar.
+Possui conhecimentos médicos muito superiores aos das regiões vizinhas.
+Seus habitantes dominam técnicas de navegação consideradas perdidas.
+É o único local onde determinado tipo de máquina pode ser fabricado.
+Seus estudiosos desenvolveram métodos exclusivos de previsão climática.
+Possui um sistema de comunicação que permite transmitir mensagens a grandes distâncias.
+Produz uma substância capaz de preservar corpos por longos períodos.
+Seus habitantes desenvolveram uma técnica excepcional de processamento de matérias-primas.
+Possui um sistema próprio de escrita ou registro de informações.
+Seus estudiosos desenvolveram métodos incomuns de classificação e organização do conhecimento.
+Detém conhecimentos necessários para reproduzir uma técnica considerada perdida.
+Seus habitantes dominam métodos excepcionais de cálculo e medição.
+Possui uma técnica exclusiva de tratamento e purificação da água.
+Seus artesãos conseguem produzir materiais com propriedades incomuns.
+Desenvolveu métodos que permitem aproveitar fontes de energia pouco utilizadas em outros lugares.
+Possui conhecimentos especializados sobre determinada espécie ou grupo de organismos.
+Seus habitantes desenvolveram técnicas capazes de prolongar a vida útil de ferramentas e equipamentos.
+Abriga especialistas capazes de decifrar idiomas e sistemas de escrita desconhecidos.
+Possui um método exclusivo de reprodução ou cultivo de espécies úteis.
+Seus habitantes desenvolveram técnicas para tornar materiais comuns excepcionalmente resistentes.
+Detém conhecimentos sobre fenômenos naturais que ainda não são compreendidos em outros territórios.
+Possui um sistema de ensino considerado excepcionalmente eficiente.
+Seus estudiosos desenvolveram métodos próprios de investigação e experimentação.
+É o único lugar onde determinada substância pode ser sintetizada ou refinada.
+Seus habitantes dominam técnicas de armazenamento de informações capazes de resistir à passagem do tempo.
+Possui conhecimentos que permitem identificar a composição e a origem de materiais desconhecidos.
+Seus artesãos desenvolveram uma técnica exclusiva de combinação de materiais diferentes.
+Abriga um grupo especializado na preservação e recuperação de conhecimentos perdidos.
+Seus habitantes dominam métodos de produção que dispensam recursos normalmente indispensáveis.
+Possui uma técnica exclusiva para detectar falsificações e adulterações.
+Desenvolveu métodos excepcionais para prever o comportamento de determinados fenômenos.
+Seus habitantes possuem conhecimentos anatômicos ou biológicos incomuns.
+Possui um sistema de catalogação que permite localizar informações com extraordinária facilidade.
+Seus estudiosos desenvolveram uma teoria que contradiz conhecimentos amplamente aceitos.
+
+7. Defesa e importância militar: vantagens defensivas, estruturas militares e relevância em conflitos.
+
+Possui uma fortaleza natural praticamente inexpugnável.
+Seus habitantes criaram sistemas defensivos exclusivos.
+Está localizado em uma posição privilegiada para observar movimentações militares.
+Possui um terreno que favorece determinado tipo de combate.
+Abriga uma estrutura defensiva cuja construção é considerada impossível de reproduzir.
+Possui rotas de acesso que dificultam a aproximação de forças invasoras.
+É considerado um território indispensável para controlar regiões vizinhas.
+Seus habitantes possuem uma tradição militar reconhecida por outros territórios.
+Abriga uma instituição especializada na formação de comandantes.
+Possui uma força militar especializada em determinado ambiente ou tipo de terreno.
+Seus habitantes desenvolveram métodos exclusivos de organização militar.
+É o principal centro de produção de equipamentos militares da região.
+Possui instalações capazes de abrigar grandes contingentes militares.
+Abriga uma estrutura de vigilância que permite monitorar extensas áreas.
+Seu território oferece acesso exclusivo a uma região de importância estratégica.
+Possui um sistema de fortificações distribuído por todo o território.
+Seus habitantes dominam técnicas de camuflagem e ocultação desconhecidas em outros lugares.
+É o único território capaz de manter determinada força militar em operação.
+Possui uma localização que permite controlar a passagem entre diferentes regiões.
+Abriga uma instalação indispensável à manutenção de forças militares.
+Seus habitantes desenvolveram métodos excepcionais de logística e abastecimento militar.
+Possui reservas estratégicas de suprimentos destinadas a situações de guerra.
+Seu território abriga estruturas capazes de resistir a cercos prolongados.
+Possui uma tradição de combate adaptada a condições ambientais extremas.
+É considerado um ponto de reunião indispensável para alianças militares.
+Seus habitantes possuem conhecimentos especializados em defesa contra determinado tipo de ameaça.
+Abriga uma estrutura militar cuja posse é disputada por diferentes potências.
+Possui uma rede de caminhos que permite deslocamentos militares pouco conhecidos.
+É o único território capaz de produzir determinado equipamento de guerra.
+Seus habitantes desenvolveram métodos excepcionais de reconhecimento e inteligência militar.
+Possui uma posição estratégica para controlar o abastecimento de forças militares.
+Abriga uma antiga instalação militar cuja função original permanece desconhecida.
+Sua defesa depende de um sistema de alianças com territórios vizinhos.
+Possui uma população treinada para atuar em situações de conflito.
+É considerado um território neutro cuja integridade é respeitada por diferentes potências.
+Abriga uma organização militar independente das autoridades locais.
+Possui uma estrutura defensiva que também serve como centro de comunicação regional.
+Sua conquista permitiria controlar o acesso a diversos territórios.
+É o único local onde determinada força militar consegue se reabastecer.
+Possui um sistema de alerta capaz de identificar ameaças antes que alcancem áreas habitadas.
+Seus habitantes desenvolveram técnicas excepcionais de transporte de tropas e equipamentos.
+Abriga instalações utilizadas para armazenar equipamentos militares de diferentes territórios.
+Possui uma posição privilegiada para interromper ou proteger rotas de invasão.
+É responsável pela proteção de uma região muito maior que seu próprio território.
+Sua importância militar decorre da existência de uma estrutura que não pode ser substituída.
+Possui um território cuja ocupação exige conhecimentos especializados de sobrevivência.
+Abriga uma força militar reconhecida por nunca ter sido derrotada.
+Seus habitantes possuem métodos exclusivos de treinamento e preparação para conflitos.
+
+8. Fenômenos naturais e anomalias: condições ambientais incomuns, fenômenos geológicos, climáticos e biológicos.
+
+Ocorrem tempestades em intervalos regulares e previsíveis.
+Existe uma floresta tão densa que a luz solar praticamente não alcança o solo.
+Existe um fenômeno luminoso visível em determinadas épocas do ano.
+Possui uma área onde bússolas e instrumentos de orientação não funcionam.
+O território apresenta atividade vulcânica periódica.
+Existe uma formação rochosa que cresce lentamente com o passar dos anos.
+Existem rios que desaparecem no subsolo e reaparecem a grandes distâncias.
+Possui uma região onde as chuvas são excepcionalmente intensas.
+Ocorrem períodos prolongados de seca em intervalos previsíveis.
+Existem correntes de vento que sopram constantemente na mesma direção.
+Possui uma região onde ventos fortes ocorrem mesmo durante períodos de calmaria.
+Existem lagos cuja água apresenta concentrações incomuns de minerais.
+Possui formações de gelo que permanecem mesmo em regiões relativamente quentes.
+Existe uma região onde o solo permanece permanentemente encharcado.
+Possui cavernas que abrigam grandes reservatórios subterrâneos de água.
+Existem rios cuja coloração muda conforme as estações do ano.
+Possui uma região onde o solo apresenta temperaturas muito superiores às áreas vizinhas.
+Ocorrem deslizamentos de terra frequentes em determinadas partes do território.
+Existem áreas onde a vegetação cresce excepcionalmente rápido.
+Possui uma região onde praticamente nenhuma vegetação consegue se desenvolver.
+Abriga uma formação de dunas que muda constantemente de posição.
+Possui praias onde as marés apresentam variações excepcionalmente grandes.
+Existem correntes marítimas que dificultam a navegação em determinadas épocas.
+Ocorrem ondas excepcionalmente altas mesmo em períodos sem tempestades.
+Possui uma região onde o solo apresenta elevada concentração de sal.
+Existem depósitos naturais de gases que escapam continuamente do solo.
+Abriga uma região com elevada concentração de fontes termais.
+Possui uma cadeia de montanhas que provoca mudanças bruscas nas condições climáticas.
+Existem vales onde a temperatura é muito diferente das regiões ao redor.
+O território apresenta uma frequência incomum de descargas elétricas atmosféricas.
+Possui uma região onde tempestades de areia ocorrem com frequência.
+Existem precipitações de granizo excepcionalmente intensas.
+Abriga uma região onde a chuva ocorre em apenas uma pequena parte do ano.
+Possui uma área onde a neve se acumula em grandes quantidades devido à formação do relevo.
+Existem lagos que congelam apenas parcialmente durante os períodos mais frios.
+Possui rios que mudam drasticamente de volume conforme as estações.
+Abriga uma região com elevada atividade sísmica.
+Existem fontes naturais de água que apresentam propriedades incomuns devido à sua composição mineral.
+Possui uma região onde a erosão modifica rapidamente o relevo.
+Existem cânions e desfiladeiros formados por processos geológicos ainda ativos.
+Abriga uma região onde fósseis são encontrados em abundância na superfície.
+Possui uma concentração excepcional de cavernas e túneis naturais.
+Existem formações rochosas que produzem sons perceptíveis quando atingidas pelo vento.
+Possui uma região onde o eco pode ser ouvido a distâncias incomuns devido à configuração do relevo.
+Existem áreas onde a vegetação apresenta colorações incomuns durante determinadas épocas do ano.
+Abriga uma região onde determinadas espécies animais se reúnem em grandes concentrações sazonalmente.
+Possui uma rota natural de migração utilizada por inúmeras espécies.
+Existem fenômenos de bioluminescência em suas águas ou vegetação.
+Ocorrem florescimentos massivos de algas em determinados períodos do ano.
+Possui uma região onde insetos aparecem em quantidades extraordinárias durante certas estações.
+Existem depósitos de minerais que conferem cores incomuns ao solo e às águas.
+Possui uma região onde a visibilidade é frequentemente reduzida por partículas suspensas no ar.
+Abriga uma formação natural que canaliza ventos e cria correntes de ar intensas.
+Existem áreas onde a incidência solar é significativamente menor devido à orientação do relevo.
+Possui um litoral constantemente modificado pela ação das marés e correntes marítimas.
+Existem ilhas que surgiram recentemente devido à atividade vulcânica.
+Abriga uma região onde nascentes e cursos d'água mudam frequentemente de localização.
+Possui um ecossistema isolado por barreiras naturais que dificultam a dispersão de espécies.
+
+9. Particularidades econômicas e estratégicas: dependências comerciais, infraestrutura econômica, controle de mercados e importância regional.
+
+É o único território capaz de abastecer uma região vizinha.
+Possui um mercado que atrai comerciantes de diversos países.
+Controla o acesso a uma importante rota de peregrinação.
+Abriga uma instalação indispensável ao comércio regional.
+É o principal centro de produção de determinado equipamento.
+Possui uma localização ideal para armazenamento de mercadorias.
+Seus habitantes controlam uma técnica essencial para determinada indústria.
+É o único lugar onde embarcações podem ser reparadas em centenas de quilômetros.
+Possui um centro de criação de animais utilizados por exércitos.
+Seus recursos são indispensáveis para a manutenção de uma grande cidade.
+Abriga uma estrutura que permite transportar mercadorias entre regiões distantes.
+Sua importância econômica depende de uma única fonte de recursos.
+Controla uma passagem comercial utilizada por diversos territórios.
+É o principal ponto de distribuição de mercadorias de uma extensa região.
+Possui instalações de armazenamento muito superiores às encontradas em territórios vizinhos.
+Abriga o maior centro de processamento de matérias-primas da região.
+É responsável pelo fornecimento de um produto indispensável a diferentes atividades econômicas.
+Abriga uma estrutura que permite transportar grandes volumes de mercadorias com baixo custo.
+Seus habitantes controlam uma etapa indispensável da cadeia produtiva de determinado produto.
+Possui uma produção agrícola capaz de abastecer territórios muito maiores que o próprio.
+É o principal fornecedor de animais utilizados no transporte de cargas.
+Abriga instalações especializadas no reparo de equipamentos utilizados em diferentes atividades econômicas.
+Possui um sistema de distribuição de mercadorias considerado excepcionalmente eficiente.
+Controla o acesso a uma região rica em recursos naturais.
+É o único território capaz de fornecer determinada matéria-prima em grandes quantidades.
+Sua economia depende do processamento de recursos extraídos em outros territórios.
+Abriga uma instituição responsável por regular o comércio de uma extensa região.
+Possui um sistema de cobrança de tarifas que representa uma importante fonte de riqueza.
+É o principal centro de armazenamento e redistribuição de alimentos da região.
+Seus habitantes controlam uma rota utilizada para transportar mercadorias raras ou perecíveis.
+Possui uma infraestrutura que permite a circulação de mercadorias durante períodos em que outras rotas ficam inacessíveis.
+Abriga uma concentração excepcional de profissionais especializados em determinada atividade econômica.
+É o único território onde determinada mercadoria pode ser comercializada legalmente.
+Possui instalações capazes de receber e armazenar grandes quantidades de mercadorias simultaneamente.
+Abriga uma estrutura indispensável à extração de recursos em territórios vizinhos.
+É responsável pela manutenção de uma infraestrutura utilizada por diversas regiões.
+Possui uma rede de transportes que conecta territórios normalmente isolados.
+Sua posição geográfica permite controlar o fluxo comercial entre diferentes mercados.
+Abriga o principal centro de negociação de determinado tipo de mercadoria.
+Possui uma produção especializada que não encontra concorrentes em outros territórios.
+Seus habitantes desenvolveram métodos que reduzem significativamente os custos de produção.
+É o principal fornecedor de ferramentas e equipamentos utilizados por outras regiões.
+Possui uma infraestrutura que permite conservar mercadorias por períodos excepcionalmente longos.
+Abriga uma instituição responsável por estabelecer padrões de medidas, pesos ou qualidade comercial.
+Sua economia depende da prestação de serviços indispensáveis a comerciantes estrangeiros.
+Possui uma localização que permite controlar o acesso a diferentes fontes de água.
+É responsável pelo abastecimento de uma importante rota de transporte.
+Abriga instalações utilizadas para transferir mercadorias entre diferentes meios de transporte.
+Possui uma estrutura que permite movimentar grandes quantidades de água para fins produtivos.
+É o principal centro de produção de determinado alimento na região.
+Seus habitantes controlam o fornecimento de animais ou plantas utilizados em diversas atividades econômicas.
+Possui uma infraestrutura de transporte que permite atravessar uma barreira geográfica difícil de transpor.
+Abriga um centro de criação de animais cuja reprodução é difícil em outros territórios.
+É responsável pelo fornecimento de materiais utilizados na construção de infraestruturas regionais.
+Possui uma localização privilegiada para a exploração de recursos marítimos.
+Sua importância econômica decorre do controle sobre uma rota de abastecimento difícil de substituir.
+Abriga uma estrutura que permite conectar redes comerciais independentes.
+Possui uma economia baseada no fornecimento de serviços especializados a outros territórios.
+É o principal centro de recrutamento e contratação de trabalhadores especializados da região.
+Seus habitantes possuem acordos comerciais exclusivos com diferentes potências.
+Possui uma infraestrutura que permite manter atividades produtivas durante períodos de escassez.
+Abriga um centro responsável pela avaliação, certificação e autenticação de mercadorias.
+É o principal ponto de entrada de mercadorias estrangeiras em uma extensa região.
+Possui uma localização que permite controlar o acesso a importantes áreas de produção.
+Sua economia depende de mercadorias que precisam obrigatoriamente passar por seu território.
+Abriga uma instalação cuja interrupção comprometeria o funcionamento econômico de diversas regiões.
+Possui uma capacidade de produção muito superior à demanda de seu próprio território.
+É o principal fornecedor de mão de obra especializada para outros territórios.
+Controla uma rede de distribuição que atende territórios politicamente independentes.
+Abriga uma infraestrutura que permite manter estoques estratégicos para períodos de crise.
+Possui uma posição privilegiada para intermediar o comércio entre regiões rivais.
+É o único território capaz de oferecer determinada infraestrutura em escala regional.
+Sua importância estratégica decorre da dependência de outros territórios em relação aos seus serviços.
+Possui uma economia fortemente influenciada por uma única rota comercial.
+Abriga uma estrutura logística compartilhada por diferentes organizações e territórios.
+É o principal centro de recuperação e reaproveitamento de materiais descartados na região.
+
+
+

@@ -5,6 +5,7 @@
 limits:                          # (ext) bounds applied to presets and custom scenarios
   land_cells: [2500, 6000]
   land_fraction: [0.1, 0.9]
+  territories: [1, 24]             # (ext) allowed number of territories when the scenario asks for one
 
 scenarios:                       # presets of spec section 4
   island_nation:
@@ -56,6 +57,7 @@ landmass:
   noise_scale_cells: 14           # (ext) wavelength of the coastline noise
   gap_depth: 0.92                 # (ext) how deeply the noise dips that split an arc into islands cut the potential
   gap_width: 0.03                 # (ext) width of those dips along the spine (0..1 of its length)
+  margin_fit: 0.75                # (ext) compact and peninsular bodies use at most this share of the room inside the sea margin
   lobes: [1, 3]                   # (ext) number of elongated lobes of a peninsular landmass
 
 relief:

@@ -54,7 +54,7 @@ async function need(name) {
   if (!S.data[key]) S.data[key] = await api("/api/layers/" + key);
 }
 async function loadWorld(summary) {
-  S.world = summary; S.data = {}; S.sel = null; S.selCells = null; S.hover = -1;
+  S.world = summary; $("#nTerr").value = (summary.scenario && summary.scenario.territories) || ""; S.data = {}; S.sel = null; S.selCells = null; S.hover = -1;
   S.mesh = await api("/api/mesh");
   buildGeometry();
   await Promise.all(["land", "relief", "hydrology", "biome", "territory", "settlements", "routes"].map((n) => need(n)));
@@ -368,6 +368,8 @@ function scenarioBody() {
 function syncFrozen() {
   const fz = !!(S.world && S.world.frozen);
   $("#regen").disabled = fz; $("#gen").disabled = false; $("#finalize").disabled = fz || !S.world; $("#genNames").disabled = !fz;
+  const hint = !S.world ? "Generate a world first, then finalize its geography." : "Finalize the geography first. Name origins are attached to a geography that can no longer change, so this button is enabled only after “Finalize geography…”.";
+  $("#genNames").title = fz ? "Generate the origin of every name" : hint; $("#namesHint").textContent = hint; $("#namesHint").hidden = fz;
   $("#frozenNote").textContent = fz ? "Geography is final. You can generate narrative layers and edit names; regenerating geography is disabled." :
     "Geography is still editable. Finalizing makes it permanent: from then on only narrative content can be added.";
 }
@@ -387,12 +389,15 @@ async function generateNames() {
 }
 async function generate() {
   $("#gen").disabled = true; status("Generating…");
-  try { const r = await post("/api/generate", { scenario: scenarioBody(), seed: +$("#seed").value }); S.locks = []; renderLocks(); await loadWorld(r.world); renderReport(r.report); }
+  const nt = $("#nTerr").value, body = { scenario: scenarioBody(), seed: +$("#seed").value }; if (nt !== "") body.territories = +nt;
+  try { const r = await post("/api/generate", body); S.locks = []; renderLocks(); await loadWorld(r.world); renderReport(r.report); }
   catch (e) { status(e.message, true); } finally { $("#gen").disabled = false; }
 }
 async function regenerate() {
   if (!S.world) return status("Generate a world first.", true); $("#regen").disabled = true; status("Regenerating…");
   const stage = $("#fromStage").value, ss = $("#stageSeed").value, body = { from_stage: stage, locks: S.locks }; if (ss !== "") body.seed_overrides = { [stage]: +ss };
+  const order = ["mesh", "landmass", "relief", "climate", "hydrology", "biome", "resources", "region", "territory", "settlement", "routes"];
+  if ($("#nTerr").value !== "" && order.indexOf(stage) <= order.indexOf("territory")) body.territories = +$("#nTerr").value;
   try { const r = await post("/api/regenerate", body); await loadWorld(r.world); renderReport(r.report); } catch (e) { status(e.message, true); } finally { $("#regen").disabled = false; }
 }
 function renderReport(rep) {

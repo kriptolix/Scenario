@@ -1,3 +1,4 @@
+import pytest
 import numpy as np
 
 from core.config import RELIEF_ORDER, WIND_VECTORS
@@ -433,3 +434,51 @@ def test_territory_interfaces_are_regular_at_full_size():
     land, t, m = w.f("land"), w.f("territory"), w.mesh
     iface = sum(1 for v0, v1, a, b in m.edges.tolist() if a >= 0 and b >= 0 and land[a] and land[b] and t[a] != t[b])
     assert iface <= 650                          # was ~850 before the 2-ring filter and the radius-2 opening
+
+
+# ------------------------------------------------------------------ land shape and the territory count
+def test_compact_and_peninsular_bodies_are_not_cut_flat_by_the_sea_margin():
+    """The land body used to be larger than the map was tall, so the margin sliced it flat along the top and bottom."""
+    from core.config import load_settings
+    from core.pipeline import generate_world
+    s = load_settings()
+    for preset in ("island_nation", "large_country", "europe_like"):
+        for seed in (1, 2, 3, 4):
+            w, _ = generate_world(s, preset, seed, to_stage="landmass")
+            m, land, C = w.mesh, w.f("land"), w.mesh.centroids
+            marg = s.rules["mesh"]["sea_margin_cells"] * m.spacing + 1.6 * m.spacing
+            on_margin = (C[:, 1] < marg) | (C[:, 1] > m.bounds[1] - marg) | (C[:, 0] < marg) | (C[:, 0] > m.bounds[0] - marg)
+            assert (land & on_margin).sum() <= 0.02 * land.sum(), (preset, seed)
+
+
+def test_the_user_can_choose_the_number_of_territories():
+    for n in (1, 2, 5, 9):
+        w, rep = build(11, scenario=dict(SMALL, territories=n), to_stage="territory")
+        assert len(w.territories()) == n == rep["stages"]["territory"]["territories"]
+        assert len(np.unique(w.f("territory")[w.f("land")])) == n
+
+
+def test_territory_count_is_validated_and_part_of_the_scenario():
+    from core.config import ConfigError
+    s = small_settings()
+    for bad in (0, 25, -3):
+        with pytest.raises(ConfigError, match="outside limits"):
+            s.scenario(dict(SMALL, territories=bad))
+    assert s.scenario(dict(SMALL, territories=6))["territories"] == 6
+    assert s.scenario(SMALL)["territories"] is None
+
+
+def test_changing_the_territory_count_regenerates_only_from_territory(tmp_path):
+    from fastapi.testclient import TestClient
+    from interface.api import create_app
+    c = TestClient(create_app(small_settings(), tmp_path))
+    c.post("/api/generate", json={"scenario": SMALL, "seed": 3})
+    before = c.get("/api/world").json()["stages"]["biome"]["input_hash"]
+    r = c.post("/api/regenerate", json={"from_stage": "territory", "territories": 4})
+    assert r.status_code == 200 and r.json()["world"]["counts"]["territories"] == 4
+    assert c.get("/api/world").json()["stages"]["biome"]["input_hash"] == before        # earlier stages untouched
+    assert c.post("/api/regenerate", json={"from_stage": "settlement", "territories": 3}).status_code == 422
+    assert c.post("/api/regenerate", json={"from_stage": "territory", "territories": 99}).status_code == 422
+    assert c.post("/api/generate", json={"scenario": SMALL, "seed": 3, "territories": 7}).json()["world"]["counts"]["territories"] == 7
+    c.post("/api/finalize", json={"confirm": True})
+    assert c.post("/api/regenerate", json={"from_stage": "territory", "territories": 3}).status_code == 409

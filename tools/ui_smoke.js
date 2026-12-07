@@ -31,6 +31,8 @@ const src = fs.readFileSync(process.argv[2] || __dirname + "/../interface/static
 (0, eval)(src + "\n;globalThis.__S = S; globalThis.__f = { need, draw, drawLegend, selectEntity, drawLabels };");
 setTimeout(async () => {
   console.log("MARKERS_INITIAL circles=" + (calls.arc || 0) + " squares=" + (calls.rect || 0));   // default layers, before any toggling
+  console.log("NAMES_BUTTON disabled=" + els["#genNames"].disabled + " | title=" + (els["#genNames"].title || "") + " | hint=" + els["#namesHint"].textContent + " | hintHidden=" + els["#namesHint"].hidden);
+  console.log("TERRITORIES_INPUT value=" + JSON.stringify(els["#nTerr"].value));
   const f = global.__f, S0 = global.__S;
   try {
     for (const k of Object.keys(S0.on)) { S0.on[k] = true; await f.need(k); }

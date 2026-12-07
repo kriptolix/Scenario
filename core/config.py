@@ -58,6 +58,7 @@ class Scenario(BaseModel):
     landmass: LandmassSpec = LandmassSpec()
     wind: dict[str, Any] = {"prevailing": "west_to_east"}
     rain_regime: str = "uniform"
+    territories: int | None = None            # number of territories; None = random within territory.count
 
     @field_validator("land_km2")
     @classmethod
@@ -298,6 +299,9 @@ class Settings:
         except ValidationError as exc:
             return [f"{'.'.join(str(x) for x in e['loc'])}: {e['msg']}" for e in exc.errors()]
         lim = self.rules.get("limits", {})
+        lt = lim.get("territories")
+        if m.territories is not None and lt and not (lt[0] <= m.territories <= lt[1]):
+            P.append(f"territories {m.territories} outside limits {lt}")
         lc, lf = lim.get("land_cells"), lim.get("land_fraction")
         if lc and not (lc[0] <= m.land_cells <= lc[1]):
             P.append(f"land_cells {m.land_cells} outside limits {lc}")

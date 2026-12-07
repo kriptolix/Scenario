@@ -37,6 +37,8 @@
         <label><input type="checkbox" id="useCustom"> Use the custom values</label>
       </details>
       <label>Seed <input id="seed" type="number" value="1"></label>
+      <label>Territories <input id="nTerr" type="number" min="1" max="24" step="1" placeholder="random (3 to 8)" aria-describedby="nTerrHint"></label>
+      <p id="nTerrHint" class="muted small">How many territories the land is divided into (1 to 24). Applies to Generate, and to Regenerate from the “territory” stage or earlier. Leave empty for a random number.</p>
       <div class="row"><button id="gen" type="button" class="primary">Generate</button>
       <button id="rnd" type="button">Random seed</button></div>
     </details>
@@ -50,7 +52,8 @@
       <p id="frozenNote" class="muted">Geography is still editable. Finalizing makes it permanent: from then on only narrative content can be added.</p>
       <div class="row"><button id="finalize" type="button">Finalize geography…</button></div>
       <label><input type="checkbox" id="tagMagic"> Allow magic and supernatural origins</label>
-      <div class="row"><button id="genNames" type="button" class="primary" disabled>Generate name origins</button></div>
+      <div class="row"><button id="genNames" type="button" class="primary" disabled aria-describedby="namesHint" title="Finalize the geography first">Generate name origins</button></div>
+      <p id="namesHint" class="muted small" role="note">Finalize the geography first. Name origins are attached to a geography that can no longer change, so this button is enabled only after “Finalize geography…”.</p>
     </details>
     <details open><summary>Layers</summary><div id="layers"></div></details>
     <details><summary>File</summary>

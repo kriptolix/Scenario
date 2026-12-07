@@ -63,7 +63,7 @@ def create_app(settings: Settings | None = None, saves_dir: str | Path | None = 
         with S.lock:
             try:
                 world, report = generate_world(S.settings, body.get("scenario", "japan_like"), int(body.get("seed", 1)),
-                                               body.get("name"), body.get("anchors"))
+                                               body.get("name"), body.get("anchors"), territories=body.get("territories"))
             except (ValueError, ConfigError) as exc:
                 if isinstance(exc, ConfigError):
                     raise
@@ -75,6 +75,16 @@ def create_app(settings: Settings | None = None, saves_dir: str | Path | None = 
     def regenerate(body: dict = Body(default={})):
         with S.lock:
             w = need_world()
+            if w.frozen:
+                raise HTTPException(409, "this world is finalized: its geography can no longer be regenerated, only narrative content can be added")
+            if body.get("territories") is not None:
+                from core.config import STAGES
+                if STAGES.index(body.get("from_stage", "territory")) > STAGES.index("territory"):
+                    raise HTTPException(422, "the number of territories only applies when regenerating from 'territory' or an earlier stage")
+                try:
+                    w.scenario = S.settings.scenario({**w.scenario, "territories": int(body["territories"])})
+                except (ConfigError, ValueError, TypeError) as exc:
+                    raise HTTPException(422, "; ".join(getattr(exc, "problems", [str(exc)])))
             try:
                 report = Pipeline(w).run(body.get("from_stage", "territory"), body.get("to_stage"),
                                          body.get("seed_overrides"), body.get("locks"))

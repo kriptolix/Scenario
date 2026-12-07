@@ -80,23 +80,35 @@ def _potential(world, rng, n_main: int, info: dict) -> np.ndarray:
             pot = pot * (1 - float(R["gap_depth"]) * dip)
         info.update(spine=spine[::8].round(3).tolist(), gaps=[float(g) for g in gaps])
     else:
-        cx, cy = 0.5 * W + rng.uniform(-0.08, 0.08) * W, 0.5 * H + rng.uniform(-0.08, 0.08) * H
+        # The land body is an ellipse that always fits inside the sea margin. A circle sized by area alone is taller than the
+        # map for large land fractions, and the margin then slices it flat along the top and bottom.
+        margin = float(world.settings.rules["mesh"]["sea_margin_cells"]) * mesh.spacing
         frac = 1.0 if arch == "compact" else 0.62
-        radius = np.sqrt(target_area * frac / np.pi)
+        body = target_area * frac
+        radius = np.sqrt(body / np.pi)
+        fit = float(R["margin_fit"])                                   # share of the free half-extent the body may use (noise can push the coast out)
+        ry = min(radius, fit * (0.5 * H - margin))
+        rx = min(body / (np.pi * ry), fit * (0.5 * W - margin))
+        ry = min(body / (np.pi * rx), fit * (0.5 * H - margin))
+        reach = 1.28                                                   # the noisy coast can lie this far outside the ellipse
+        cx = float(np.clip(0.5 * W + rng.uniform(-0.08, 0.08) * W, margin + reach * rx, W - margin - reach * rx))
+        cy = float(np.clip(0.5 * H + rng.uniform(-0.08, 0.08) * H, margin + reach * ry, H - margin - reach * ry))
         warp = fractal_noise(C, rng, wavelength=radius * 1.6, octaves=2)
-        r = np.hypot(C[:, 0] - cx, C[:, 1] - cy) / (radius * (1 + 0.22 * warp))
+        r = np.hypot((C[:, 0] - cx) / rx, (C[:, 1] - cy) / ry) / (1 + 0.22 * warp)
         pot = np.exp(-(r ** 2))
-        info.update(center=[cx, cy], radius=float(radius))
+        info.update(center=[cx, cy], radius=float(radius), radii=[float(rx), float(ry)])
         if arch == "peninsular":
             lobes = []
             for _ in range(int(rng.integers(R["lobes"][0], R["lobes"][1] + 1))):
                 ang = rng.uniform(0, 2 * np.pi)
                 length = radius * rng.uniform(1.0, 1.7)
+                w = min(radius * rng.uniform(0.28, 0.42), 0.3 * (0.5 * H - margin))
+                lo_xy = np.array([margin + reach * w, margin + reach * w])      # a lobe end keeps its whole width inside the margin
+                hi_xy = np.array([W, H]) - lo_xy
                 a = np.array([cx, cy]) + 0.4 * radius * np.array([np.cos(ang), np.sin(ang)])
                 b = np.array([cx, cy]) + length * np.array([np.cos(ang), np.sin(ang)])
-                b = np.clip(b, [0.1 * W, 0.12 * H], [0.9 * W, 0.88 * H])
-                w = radius * rng.uniform(0.28, 0.42)
-                pot = np.maximum(pot, 0.95 * np.exp(-(_seg_distance(C, a, b) / w) ** 2))
+                a, b = np.clip(a, lo_xy, hi_xy), np.clip(b, lo_xy, hi_xy)
+                pot = np.maximum(pot, 0.95 * np.exp(-(_seg_distance(C, a, b) / max(w, mesh.spacing)) ** 2))
                 lobes.append({"a": a.tolist(), "b": b.tolist(), "width": float(w)})
             info["lobes"] = lobes
     noise = fractal_noise(C, rng, wavelength=float(R["noise_scale_cells"]) * mesh.spacing, octaves=4)

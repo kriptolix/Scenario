@@ -23,6 +23,30 @@ qualquer ponto (`Pipeline.run(from_stage, to_stage, seed_overrides, locks)`). Es
 `biomes.yaml` e `transitions.yaml` (enviados, intactos), `biome_niches.yaml` (nichos, §9.3) e `generation_rules.yaml` (§9.4, **substitui o
 antigo `generation_rules.yaml` do gerador v1**, que era de outro modelo). Chaves marcadas `(ext)` são extensões que a spec deixa em aberto.
 
+## Decisões onde a spec era aberta (revise!)
+| Tema | Decisão |
+|---|---|
+| Python | Testado em 3.12 (spec pede 3.13+); nenhum recurso exclusivo do 3.13 é usado. |
+| Temperatura | `T = polo + (equador−polo)·cos(lat)` (curva configurável por expoente). |
+| Precipitação | Curva por latitude × (piso + umidade·`maritime_gain`) × ganho por regime + orográfica. Curvas em `climate.*`. |
+| `dry_months` | Curva monótona precip→meses secos, atenuada pelo frio (ar frio evapora pouco) + offset do regime. |
+| Peso de contato entre biomas | Direção maior vence; peso relativo = `w / (100/nº biomas)`; vizinhos iguais × `cohesion`, diferentes pela média geométrica. |
+| Rio (limiar) | Percentil **0.88** (spec: 0.92) — 0.92 dava redes curtas com 2.500–6.000 células. Basta voltar o valor no YAML. |
+| Vulcões | Cada cordilheira pode abrigar 1 cone com `volcanic.probability`, limitado por `count`. |
+| Lagos | Só o "núcleo" fundo (`lake_core_depth_ratio`) de uma depressão vira lago; a borda rasa vira terreno úmido. Depressões áridas fechadas viram sal (`endorheic`). |
+| Campos extras | `endorheic` (bool) e `lake` (índice) em hidrologia; `biome=-1` em mar e lagos. |
+| `flag_prior_boost` | Biomas de nicho por flag (vulcânico, endorreico) ganham multiplicador de prior; sem isso nunca apareceriam. |
+| Locks | Territórios e biomas: células preservadas onde as restrições permitem; rios: reproduzíveis só com mesma seed. Resultado em `report.locks`. |
+| Âncoras | `landmass_shape` (intent land/sea), `range_at`, `capital_at`; soft = viés, hard = força + verificação (`honored`/`unmet` + motivo). |
+| Salvamento | `.json.gz` atômico (tmp + rename); floats quantizados com escala registrada (round-trip exato); arrays categóricos em RLE; campos/chaves desconhecidos são preservados. |
+| Configuração salva | O arquivo guarda um *snapshot* dos YAMLs usados, então mundos antigos regeneram igual mesmo se os YAMLs mudarem. |
+
+## Pontos de atenção
+* A interface foi escrita e checada sintaticamente (`node --check`) e a API/arquivos estáticos são cobertos por testes, mas **não foi aberta
+  num navegador real neste ambiente** — espere pequenos ajustes visuais.
+* Calibração (altura de cordilheiras, chuva, nichos) é ponto de partida: gere vários seeds e ajuste os YAMLs.
+* Tempo de um mundo completo (~11–13 mil células): 2–6 s.
+
 ## Nomenclatura genérica
 O gerador não assume mundo medieval. **Território** é qualquer unidade política (reino, clã, turf de gangue...), com `properties.culture/history/notable_places`
 vazios para camadas narrativas. **Região** é uma unidade *geográfica natural*, não administrativa, e não é filha de território. Os rótulos narrativos
@@ -69,8 +93,13 @@ e conta quantos marcadores chegam ao canvas. `tests/test_ui_smoke.py` automatiza
 
 * **Finalizar** (`POST /api/finalize {"confirm": true}`, botão na interface, `main.py generate --finalize`): exige todos os estágios completos e atuais, grava o hash determinístico e torna o mundo imutável. Depois disso `Pipeline.run` lança `FrozenWorldError` (HTTP 409), `properties`/`metadata` não podem ser editados e **ao carregar o arquivo o hash é conferido** (adulteração da parte determinística é rejeitada; edição de `narrative` é sempre permitida).
 * **`entity.narrative`** fica fora dos hashes determinísticos. Campos reservados: `name` (texto do usuário, nunca sobrescrito), `name_origin` (gerado), `_locked` (lista de campos que a regeneração preserva). Esquema de arquivo v2 (migração automática da v1).
-* **Origem de nomes** (`names`, `POST /api/narrative/names`): para territórios, regiões naturais, assentamentos e rotas (inclusive marítimas) sorteia **por que** o lugar tem seu nome, entre as 280 origens de `data/narrative/name_origins.yaml` (inglês, canônico). A tradução vive em `data/i18n/pt-BR/name_origins.yaml` (mesmos ids; o mecanismo de merge fica para depois). Ambos são gerados por `tools/build_name_origins.py` a partir de `tools/name_origins_table.txt`.
+* **Origem de nomes** (`names`, `POST /api/narrative/names`): para territórios, regiões naturais, assentamentos e rotas (inclusive marítimas) sorteia **por que** o lugar tem seu nome, entre as 280 origens de `data/narrative/name_origins.yaml` (inglês, canônico). A tradução vive em `data/i18n/pt-BR/name_origins.yaml` (mesmos ids; o mecanismo de merge fica para depois). O YAML é a **fonte de verdade e é editável à mão**; `tools/import_name_origins.py` foi só a importação inicial (recusa sobrescrever sem `--force`). Referência completa do formato e do vocabulário de `needs`/`boost`: **`docs/NARRATIVE_DATA.md`** (gerado por `tools/build_narrative_docs.py`; um teste garante que está atualizado e que todo requisito está descrito).
 * **Dependências:** cada origem declara `needs` (requisitos checados no mundo) e `boost` (pesos). Uma origem "em referência a uma montanha próxima" só é elegível se há montanha na vizinhança, e a montanha concreta (região de montanhas ou pico) é gravada em `name_origin.reference`. Referências possíveis: rio, lago, bioma, região, território vizinho (com direção), assentamento (capital, com distância), rota (passe, vau, ponte), marco (pico, vale, caverna, cachoeira, nascente, ilha, península...), espécie de fauna do bioma, recurso, atividade econômica.
 * **Ponderação:** pesos por categoria e tipo de entidade (`narrative_rules.yaml`), `boost` pelas camadas determinísticas (costa, altitude, clima, economia, fronteira, rotas...) e penalidades de diversidade (origem, categoria e referência já usadas). Magia/sobrenatural é uma *tag* desligada por padrão (`tags.magic`, caixa na interface).
 * **Contexto:** `GET /api/context` (mundo), `GET /api/relations` (grafo de adjacências, hierarquia de assentamentos, rotas, sistemas fluviais) e o export de contexto de cada entidade já incluem `narrative`.
 * Rotas marítimas continuam nos dados e no contexto, mas **não são desenhadas** no mapa nem no SVG.
+
+## Ajustes recentes
+* **Forma da terra:** corpos `compact` e `peninsular` agora são elipses que cabem dentro da margem de mar (antes um círculo dimensionado só pela área era mais alto que o mapa e a margem o cortava reto em cima e embaixo, sobretudo em `island_nation`). Parâmetro `landmass.margin_fit`.
+* **Número de territórios:** `territories` no cenário (1 a 24, `limits.territories`); vazio = aleatório (`territory.count`). Na interface: campo "Territories". Vale ao gerar e ao regenerar a partir de `territory` (ou antes); só o hash do estágio `territory` muda, os anteriores permanecem. API: `territories` em `/api/generate` e `/api/regenerate`.
+* **Botão "Generate name origins"** fica desabilitado até finalizar a geografia, com tooltip e texto explicando por quê.

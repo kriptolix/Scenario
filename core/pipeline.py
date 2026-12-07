@@ -91,7 +91,12 @@ def input_hash(world: World, stage: str) -> str:
     if stage == "climate":
         cfg["biome_archetypes"] = sorted({b.get("climate_archetype") for b in S.biomes.values()})
     anchors = [a.to_dict() for a in world.anchors] if stage in USES_ANCHORS else []
-    scen = world.scenario if stage != "mesh" else {k: world.scenario[k] for k in SCENARIO_KEYS["mesh"]}
+    if stage == "mesh":
+        scen = {k: world.scenario[k] for k in SCENARIO_KEYS["mesh"]}
+    else:                                   # the territory count only concerns the territory stage (later stages follow through upstream hashes)
+        scen = {k: v for k, v in world.scenario.items() if k != "territories"}
+        if stage == "territory" and world.scenario.get("territories") is not None:
+            scen["territories"] = world.scenario["territories"]
     seed = stage_seed_int(world.seed, stage, world.seed_overrides.get(stage))
     return _h(stage, seed, cfg, scen, anchors, upstream)
 
@@ -226,9 +231,11 @@ class Pipeline:
 
 
 def generate_world(settings: Settings, scenario: str | dict | None = None, seed: int = 0, name: str | None = None,
-                   anchors: list[dict] | None = None, to_stage: str | None = None) -> tuple[World, dict]:
+                   anchors: list[dict] | None = None, to_stage: str | None = None, territories: int | None = None) -> tuple[World, dict]:
     from geometry.anchors import make_anchors
     sc = settings.scenario(scenario)
+    if territories is not None:
+        sc = settings.scenario({**sc, "territories": int(territories)})
     world = World.new(settings, sc, seed, name)
     world.anchors = make_anchors(anchors or [])
     report = Pipeline(world).run(to_stage=to_stage)

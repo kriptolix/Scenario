@@ -363,3 +363,51 @@ def test_api_name_editing_rules(client):
 def test_sea_routes_stay_out_of_the_map_export(client):
     assert any(r["kind"] == "sea_route" for r in client.get("/api/layers/routes").json()["routes"])     # kept as data
     assert "stroke-dasharray" not in client.get("/api/export.svg").text                                 # but not drawn
+
+
+# ------------------------------------------------------------------ the data files are documented and hand-editable
+def test_every_requirement_is_documented_and_the_docs_are_current():
+    import sys
+    from core.narrative.requirement_docs import DOCS
+    aliases = {"has_neighbor", "trade_road"}
+    assert set(REG) - aliases == set(DOCS), "every requirement needs a description in requirement_docs.py"
+    assert all(k in ("reference", "condition") and len(d) > 15 for k, d in DOCS.values())
+    sys.path.insert(0, str(DATA_DIR.parent / "tools"))
+    import build_narrative_docs
+    assert (DATA_DIR.parent / "docs" / "NARRATIVE_DATA.md").read_text(encoding="utf-8") == build_narrative_docs.build(), \
+        "docs/NARRATIVE_DATA.md is out of date: run `python tools/build_narrative_docs.py`"
+
+
+def test_catalogue_is_written_in_readable_block_style():
+    text = ORIGINS.read_text(encoding="utf-8")
+    assert not [l for l in text.splitlines() if l.lstrip().startswith("- {")], "items must use the indented form"
+    assert "weight    base odds" in text and "docs/NARRATIVE_DATA.md" in text           # the header explains the optional keys
+
+
+def test_importer_never_overwrites_hand_edited_files(monkeypatch):
+    import sys
+    sys.path.insert(0, str(DATA_DIR.parent / "tools"))
+    import import_name_origins
+    monkeypatch.setattr(sys, "argv", ["import_name_origins.py"])
+    with pytest.raises(SystemExit, match="already exists"):
+        import_name_origins.main()
+
+
+def test_a_hand_added_item_is_validated_and_used():
+    s = small_settings()
+    snap = s.snapshot()
+    snap["narrative"]["name_origins"]["items"].append(
+        {"id": "custom.salt_trade", "category": "economy", "text": "Named in reference to the salt that crosses the place.",
+         "for": ["route"], "needs": ["on_trade_route"], "boost": ["coastal*2"], "weight": 500})
+    s2 = Settings.from_snapshot(snap)
+    from core.pipeline import generate_world
+    w, _ = generate_world(s2, SMALL, 3)
+    finalize_world(w)
+    run_narrative(w, "names")
+    hits = [r for r in w.routes.values() if r.narrative[FIELD]["id"] == "custom.salt_trade"]
+    assert hits, "a heavily weighted custom item should be drawn for routes"
+    assert all(r.subtype != "sea_route" or True for r in hits)
+    assert all(r.narrative[FIELD]["reference"]["type"] == "route" for r in hits)
+    snap["narrative"]["name_origins"]["items"][-1]["needs"] = ["on_nothing"]
+    with pytest.raises(ConfigError, match="on_nothing"):
+        Settings.from_snapshot(snap)

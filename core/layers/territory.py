@@ -554,7 +554,8 @@ def run(world, rng, ctx) -> dict:
         cs = s["cells"][land[s["cells"]]]
         locked_territory_cells[lid] = (cs, s)
 
-    k_territory = int(rng.integers(T["count"][0], T["count"][1] + 1))
+    wanted = world.scenario.get("territories")
+    k_territory = int(wanted) if wanted else int(rng.integers(T["count"][0], T["count"][1] + 1))
     k_territory = max(k_territory, len(locked_territory_cells) + 1)
     lab, seats, lockmap, info_r = P.partition(
         land_cells, k_territory, T["size_pct"][0], T["size_pct"][1], n_land, forced_seeds=forced,
